@@ -80,10 +80,32 @@ export const Header = () => (
   </header>
 );
 
+const NPath = "M0 300V0H34L86 200V0H120V300H86L34 100V300Z";
+
+const HeroGraphic = () => (
+  <div className="hidden lg:block lg:col-span-5 relative h-[540px] rise" style={{ animationDelay: "0.2s" }} data-testid="hero-graphic" aria-hidden="true">
+    <div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" />
+    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 440 540" preserveAspectRatio="xMidYMid meet" fill="none">
+      <g transform="translate(36 50) scale(1.4)">
+        <path d={NPath} stroke="#0F2942" strokeWidth="1.2" opacity="0.4" />
+        <path d={NPath} transform="translate(150 0)" stroke="#1E7E8B" strokeWidth="1.2" opacity="0.85" />
+      </g>
+    </svg>
+    <div className="absolute left-0 top-0 w-[76%] bg-navy text-white p-7 border-t-4 border-teal shadow-sm">
+      <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-[#7FD0DA]">Practical Execution</p>
+      <p className="mt-3 font-display font-bold text-xl leading-snug">From bottleneck to measurable outcome in 4–12 week sprints.</p>
+    </div>
+    <div className="absolute left-[10%] top-[300px] w-[84%] bg-white border border-hair border-l-[3px] border-l-teal p-7 shadow-lg">
+      <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal">One Hands-On Partner</p>
+      <p className="mt-3 font-display font-bold text-xl leading-snug text-navy">Commercial growth, process improvement, and safe, human-led AI.</p>
+    </div>
+  </div>
+);
+
 export const Hero = () => (
   <section id="top" aria-labelledby="hero-title" className="relative bg-white overflow-hidden">
     <div className="relative">
-    <div className="absolute right-0 top-0 h-full w-1/3 bg-tint hidden lg:block overflow-hidden border-l border-hair" aria-hidden="true">
+    <div className="absolute right-0 top-0 h-full w-[42%] bg-tint hidden lg:block border-l border-hair" aria-hidden="true">
       <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
@@ -91,15 +113,11 @@ export const Hero = () => (
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#hero-grid)" />
-        <line x1="0" y1="100%" x2="100%" y2="0" stroke="#1E7E8B" strokeWidth="1" opacity="0.35" />
-        <line x1="25%" y1="100%" x2="100%" y2="25%" stroke="#1E7E8B" strokeWidth="1" opacity="0.2" />
-        <rect x="60%" y="64%" width="30%" height="22%" fill="none" stroke="#0F2942" strokeWidth="1" opacity="0.25" />
-        <rect x="68%" y="70%" width="30%" height="22%" fill="none" stroke="#1E7E8B" strokeWidth="1" opacity="0.4" />
       </svg>
     </div>
     <Wrap>
       <div className="relative grid lg:grid-cols-12 gap-12 pt-16 pb-20 lg:pt-28 lg:pb-28">
-        <div className="lg:col-span-9 rise">
+        <div className="lg:col-span-7 rise">
           <p data-testid="hero-eyebrow" className="inline-block bg-tealsoft text-teal border-l-[3px] border-teal font-display text-xs font-extrabold tracking-[0.18em] px-4 py-2.5">
             SYDNEY, NSW • SERVICING AUSTRALIA-WIDE
           </p>
@@ -123,6 +141,7 @@ export const Hero = () => (
             </button>
           </div>
         </div>
+        <HeroGraphic />
       </div>
     </Wrap>
     </div>
