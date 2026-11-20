@@ -14,7 +14,16 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['Inter', 'sans-serif']
+      },
       colors: {
+        navy: '#0F2942',
+        teal: '#1E7E8B',
+        tealsoft: '#E6F4F6',
+        tint: '#F8FAFC',
+        hair: '#E2E8F0',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

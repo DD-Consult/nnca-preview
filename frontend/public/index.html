@@ -1,113 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
+        <meta name="theme-color" content="#0F2942" />
+        <meta name="robots" content="index, follow" />
+        <title>NN Consulting Australia | Business Improvement, Sales Growth &amp; Practical AI (Sydney)</title>
+        <meta name="description" content="NN Consulting Australia (NNCA) is a Sydney-based boutique consultancy helping Australian SMEs with business improvement, sales and pipeline growth, practical AI and automation, and LinkedIn content. Flexible, hands-on support." />
+        <link rel="canonical" href="https://www.example.com.au/" data-placeholder="canonical-url" />
+        <meta property="og:title" content="NN Consulting Australia | Business Improvement, Sales Growth & Practical AI (Sydney)" />
+        <meta property="og:description" content="Flexible business improvement, commercial growth, and practical AI support for ambitious Australian businesses. Based in Sydney, servicing Australia-wide." />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_AU" />
+        <meta property="og:site_name" content="NN Consulting Australia" />
+        <meta name="twitter:card" content="summary" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
-
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F2942'/%3E%3Cpath d='M8 24V8l8 16V8M16 24V8l8 16V8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "NN Consulting Australia",
+          "alternateName": "NNCA",
+          "description": "Boutique Sydney consultancy providing flexible business improvement, sales and business development, practical AI and automation, and LinkedIn content support for Australian SMEs.",
+          "founder": { "@type": "Person", "name": "Nikheel Naidu", "jobTitle": "Founder & Business Consultant" },
+          "telephone": "+61452543330",
+          "email": "nnconsulting.aus@gmail.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "Sydney", "addressRegion": "NSW", "addressCountry": "AU" },
+          "areaServed": "Australia",
+          "knowsAbout": ["Business Process Improvement", "Sales Pipeline Management", "CRM Implementation", "Workforce Development", "AI Readiness and Automation", "LinkedIn B2B Content Strategy", "ISO Quality Readiness"]
+        }
+        </script>
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do we get started with NN Consulting Australia?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Getting started is simple. Send an enquiry through the form, call 0452 543 330, or email nnconsulting.aus@gmail.com. We begin with a focused discovery conversation about your growth and operational challenges, then outline a practical action plan. No large transformation program is required to begin working together." }
+            },
+            {
+              "@type": "Question",
+              "name": "How long is a typical business improvement or growth sprint?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Targeted sprints typically run four to twelve weeks and focus on one defined growth or improvement priority, such as fixing CRM follow-up, documenting key processes, or building a content calendar. Scope, owners, and outcomes are agreed upfront so progress is measurable and the engagement stays practical." }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work with businesses outside of Sydney?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. NN Consulting Australia is based in Sydney, NSW, and services businesses Australia-wide. Most discovery conversations, planning, and delivery are coordinated remotely by phone, video, and shared tools, with on-site support considered where it adds value for your team and project." }
+            },
+            {
+              "@type": "Question",
+              "name": "How does NN Consulting approach AI and automation for SMEs?",
+              "acceptedAnswer": { "@type": "Answer", "text": "We start with a practical AI opportunity and readiness review, identifying high-value, low-risk use cases. We then plan routine workflow automation and coordinate specialist-led implementation with human oversight, so SMEs adopt AI safely, avoid unnecessary complexity, and keep people in control of important decisions." }
+            },
+            {
+              "@type": "Question",
+              "name": "What industries do you specialise in?",
+              "acceptedAnswer": { "@type": "Answer", "text": "We support small and medium-sized organisations across Education and Training (RTOs), Infrastructure and Rail, Supply Chain and Industrial, Health and Aged Care, and Trades and Professional Services. Our commercial and operational approach applies wherever practical growth and process support is needed." }
+            }
+          ]
+        }
+        </script>
     </head>
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
-                api_host: "https://ap.emergent.sh",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-        </script>
     </body>
 </html>
