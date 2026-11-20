@@ -22,7 +22,7 @@ module.exports = {
         navy: '#0F2942',
         teal: '#1E7E8B',
         tealsoft: '#E6F4F6',
-        tint: '#F8FAFC',
+        tint: '#F1F5F9',
         hair: '#E2E8F0',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

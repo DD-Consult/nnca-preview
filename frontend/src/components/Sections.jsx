@@ -4,8 +4,10 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from 
 import { Logo } from "./Logo";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
 
-export const Eyebrow = ({ children }) => (
-  <p className="font-display text-[11px] font-bold tracking-[0.2em] uppercase text-teal">{children}</p>
+export const Eyebrow = ({ children, light = false }) => (
+  <p className={`flex items-center gap-3 font-display text-xs sm:text-[13px] font-extrabold tracking-[0.22em] uppercase ${light ? "text-[#7FD0DA]" : "text-teal"}`}>
+    <span className="h-[3px] w-8 bg-current" aria-hidden="true" />{children}
+  </p>
 );
 
 const SectionHead = ({ eyebrow, title, sub, id }) => (
@@ -83,7 +85,7 @@ export const Hero = () => (
     <Wrap>
       <div className="relative grid lg:grid-cols-12 gap-12 pt-16 pb-20 lg:pt-28 lg:pb-28">
         <div className="lg:col-span-8 rise">
-          <p data-testid="hero-eyebrow" className="inline-block bg-tealsoft text-teal font-display text-[11px] font-bold tracking-[0.18em] px-3 py-2">
+          <p data-testid="hero-eyebrow" className="inline-block bg-tealsoft text-teal border-l-[3px] border-teal font-display text-xs font-extrabold tracking-[0.18em] px-4 py-2.5">
             SYDNEY, NSW • SERVICING AUSTRALIA-WIDE
           </p>
           <h1 id="hero-title" data-testid="hero-title" className="mt-8 font-display font-extrabold text-navy text-4xl sm:text-5xl lg:text-7xl leading-[1.02]">
@@ -108,7 +110,7 @@ export const Hero = () => (
         </div>
         <aside aria-label="Snapshot" className="lg:col-span-4 lg:pt-6 rise" style={{ animationDelay: "0.2s" }}>
           <div className="border border-hair bg-white p-7 lg:mt-24">
-            <p className="font-display text-[11px] font-bold tracking-[0.2em] uppercase text-teal">At a glance</p>
+            <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal">At a glance</p>
             <dl className="mt-5 divide-y divide-hair text-sm">
               {[["Founder", "Nikheel Naidu"], ["Based", "Sydney, NSW"], ["Service area", "Australia-wide"], ["Start with", "One focused conversation"]].map(([k, v]) => (
                 <div key={k} className="flex justify-between py-3 gap-4"><dt className="text-slate-500">{k}</dt><dd className="font-semibold text-navy text-right">{v}</dd></div>
@@ -138,11 +140,10 @@ export const Pains = () => (
   <section aria-labelledby="pains-title" className="bg-white py-24 lg:py-32">
     <Wrap>
       <SectionHead id="pains-title" eyebrow="Where we start" title="When businesses call us" sub="Practical support for the everyday bottlenecks that slow down growing SMEs." />
-      <div className="grid md:grid-cols-2 border-t border-l border-hair" data-testid="pain-grid">
+      <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="pain-grid">
         {PAINS.map((p, i) => (
           <article key={i} data-testid={`pain-card-${i + 1}`}
-            className="group relative border-r border-b border-hair p-8 lg:p-12 hover:bg-tealsoft/50 transition-colors duration-300">
-            <span className="absolute left-0 top-0 h-full w-[3px] bg-teal origin-top scale-y-[0.18] group-hover:scale-y-100 transition-transform duration-300" aria-hidden="true" />
+            className="group relative bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 p-8 lg:p-12 transition-[box-shadow,transform] duration-300">
             <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
             <p className="mt-5 text-slate-600 leading-relaxed">{p.a}</p>
           </article>
@@ -156,12 +157,12 @@ export const Capabilities = () => (
   <section id="capabilities" aria-labelledby="cap-title" className="bg-tint py-24 lg:py-32 border-y border-hair">
     <Wrap>
       <SectionHead id="cap-title" eyebrow="Capabilities" title="Four ways we can help" sub="Commercial and operational thinking in one hands-on partner." />
-      <div className="grid md:grid-cols-2 gap-px bg-hair border border-hair" data-testid="capabilities-grid">
+      <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="capabilities-grid">
         {PILLARS.map((p) => (
-          <article key={p.n} data-testid={`pillar-${p.n}`} className="group bg-white p-8 lg:p-12 hover:bg-tealsoft/40 transition-colors duration-300">
+          <article key={p.n} data-testid={`pillar-${p.n}`} className="group bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 p-8 lg:p-12 transition-[box-shadow,transform] duration-300">
             <div className="flex items-baseline gap-4">
-              <span className="font-display font-extrabold text-5xl text-teal/90 tabular-nums">{p.n}</span>
-              <span className="h-px flex-1 bg-hair group-hover:bg-teal transition-colors duration-300" aria-hidden="true" />
+              <span className="font-display font-extrabold text-6xl text-navy tabular-nums leading-none">{p.n}</span>
+              <span className="h-[3px] flex-1 bg-teal" aria-hidden="true" />
             </div>
             <h3 className="mt-6 font-display font-bold text-navy text-2xl">{p.t}</h3>
             <p className="mt-4 text-slate-600 leading-relaxed">{p.d}</p>
@@ -182,10 +183,10 @@ export const HowWeWork = () => {
         <ol className="grid md:grid-cols-4 border-t border-hair" data-testid="process-stepper">
           {STEPS.map((s, i) => (
             <li key={s.n} data-testid={`step-${s.n}`} className="relative pt-8 pb-10 md:pr-8">
-              <span className="absolute top-0 left-0 h-[3px] w-full bg-navy/10" aria-hidden="true" />
-              <span className="absolute top-0 left-0 h-[3px] bg-teal" style={{ width: `${((i + 1) / 4) * 100}%`, maxWidth: "100%" }} aria-hidden="true" />
-              <span className="font-display font-extrabold text-teal text-sm tracking-widest">{s.n}</span>
-              <h3 className="mt-3 font-display font-bold text-navy text-xl">{s.t}</h3>
+              <span className="absolute top-0 left-0 h-1 w-full bg-navy/15" aria-hidden="true" />
+              <span className="absolute top-0 left-0 h-1 bg-teal" style={{ width: `${((i + 1) / 4) * 100}%`, maxWidth: "100%" }} aria-hidden="true" />
+              <span className="inline-flex h-11 w-11 items-center justify-center bg-navy text-white font-display font-extrabold text-sm tracking-wider">{s.n}</span>
+              <h3 className="mt-4 font-display font-extrabold text-navy text-xl">{s.t}</h3>
               <p className="mt-3 text-slate-600 text-sm leading-relaxed">{s.d}</p>
             </li>
           ))}
@@ -201,7 +202,7 @@ export const HowWeWork = () => {
                   data-testid={`engagement-tab-${i + 1}`} onClick={() => setActive(i)}
                   className={`w-full flex items-center justify-between text-left px-4 py-4 border-b border-hair font-display font-semibold transition-colors duration-200 border-l-[3px] ${active === i ? "border-l-teal bg-tealsoft text-navy" : "border-l-transparent text-navy/70 hover:bg-tint hover:text-navy"}`}>
                   <span>{x.t}</span>
-                  <span className="text-xs text-teal font-bold tabular-nums">0{i + 1}</span>
+                  <span className="text-sm text-teal font-extrabold tabular-nums">0{i + 1}</span>
                 </button>
               ))}
             </div>
@@ -209,7 +210,7 @@ export const HowWeWork = () => {
           <div id="model-panel" role="tabpanel" aria-labelledby={`tab-${active}`} data-testid="engagement-panel"
             className="lg:col-span-8 border border-hair bg-tint p-8 lg:p-14 flex flex-col justify-between min-h-[280px]">
             <div key={active} className="rise">
-              <span className="inline-block bg-white border border-hair text-teal text-[11px] font-display font-bold tracking-[0.18em] uppercase px-3 py-1.5">{m.tag}</span>
+              <span className="inline-block bg-white border border-hair text-teal text-xs font-display font-extrabold tracking-[0.18em] uppercase px-3 py-1.5">{m.tag}</span>
               <h4 className="mt-6 font-display font-extrabold text-navy text-3xl lg:text-4xl">{m.t}</h4>
               <p className="mt-5 text-lg text-slate-600 leading-relaxed max-w-xl">{m.d}</p>
             </div>
@@ -230,14 +231,14 @@ export const Sectors = () => (
       <SectionHead id="sectors-title" eyebrow="Sectors" title="Built for your business" />
       <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-hair border border-hair" data-testid="sector-list">
         {SECTORS.map((s, i) => (
-          <li key={s} data-testid={`sector-${i + 1}`} className="bg-white p-6 min-h-[150px] flex flex-col justify-between hover:bg-tealsoft transition-colors duration-300">
-            <span className="font-display text-xs font-bold text-teal tracking-widest">0{i + 1}</span>
+          <li key={s} data-testid={`sector-${i + 1}`} className="bg-white border-l-[3px] border-l-teal p-6 min-h-[150px] flex flex-col justify-between hover:bg-tealsoft transition-colors duration-300">
+            <span className="font-display text-xl font-extrabold text-navy tracking-wider border-b-[3px] border-teal self-start pb-1">0{i + 1}</span>
             <span className="font-display font-bold text-navy text-lg leading-snug">{s}</span>
           </li>
         ))}
       </ul>
       <article className="mt-16 grid lg:grid-cols-12 gap-8 bg-navy text-white p-8 lg:p-14" data-testid="differentiator-callout">
-        <div className="lg:col-span-3"><p className="font-display text-[11px] font-bold tracking-[0.2em] uppercase text-[#7FD0DA]">What sets us apart</p></div>
+        <div className="lg:col-span-3"><p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-[#7FD0DA]">What sets us apart</p></div>
         <div className="lg:col-span-9">
           <p className="font-display font-bold text-2xl lg:text-3xl leading-snug">Commercial and operational thinking in one partner.</p>
           <p className="mt-5 text-white/80 text-lg leading-relaxed max-w-3xl">We focus on the practical work between a good idea and a measurable outcome: the calls, follow-ups, systems, documentation, and stakeholder coordination needed to make progress.</p>
@@ -248,7 +249,7 @@ export const Sectors = () => (
 );
 
 export const Footer = () => (
-  <footer className="bg-navy text-white" data-testid="site-footer">
+  <footer className="bg-navy text-white border-t border-white/15" data-testid="site-footer">
     <Wrap>
       <div className="py-14 grid md:grid-cols-12 gap-10">
         <div className="md:col-span-5"><Logo light /><p className="mt-5 text-white/70 text-sm max-w-sm">Flexible business improvement, commercial growth, and practical AI support for ambitious Australian businesses.</p></div>
@@ -272,7 +273,7 @@ export const Footer = () => (
   </footer>
 );
 
-export const CopyEmail = () => {
+export const CopyEmail = ({ dark = false }) => {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try { await navigator.clipboard.writeText(EMAIL); } catch (e) {
@@ -282,8 +283,8 @@ export const CopyEmail = () => {
   };
   return (
     <button type="button" onClick={copy} data-testid="copy-email-button" aria-label="Copy email address"
-      className="inline-flex items-center gap-1.5 border border-hair hover:border-teal hover:bg-tealsoft text-xs font-semibold text-navy px-2.5 h-8 transition-colors duration-200">
-      {copied ? <Check size={14} className="text-teal" /> : <Copy size={14} />}
+      className={`inline-flex items-center gap-1.5 border text-xs font-semibold px-2.5 h-8 transition-colors duration-200 ${dark ? "border-white/30 text-white hover:bg-white/10 hover:border-[#7FD0DA]" : "border-hair hover:border-teal hover:bg-tealsoft text-navy"}`}>
+      {copied ? <Check size={14} className={dark ? "text-[#7FD0DA]" : "text-teal"} /> : <Copy size={14} />}
       <span data-testid="copy-email-feedback" aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
   );

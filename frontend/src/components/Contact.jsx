@@ -112,31 +112,31 @@ const LeadForm = () => {
 };
 
 export const Contact = () => (
-  <section id="contact" aria-labelledby="contact-title" className="bg-tint py-24 lg:py-32 border-t border-hair">
+  <section id="contact" aria-labelledby="contact-title" className="bg-navy text-white py-24 lg:py-32">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <div className="max-w-3xl mb-14">
-        <Eyebrow>Contact</Eyebrow>
-        <h2 id="contact-title" className="mt-4 font-display font-extrabold text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08]">Ready for a practical conversation?</h2>
-        <p className="mt-6 text-slate-600 text-lg leading-relaxed">Tell us what is taking too much time, where sales opportunities are being lost, or what your team wants to achieve.</p>
+        <Eyebrow light>Contact</Eyebrow>
+        <h2 id="contact-title" className="mt-4 font-display font-extrabold text-white text-3xl sm:text-4xl lg:text-5xl leading-[1.08]">Ready for a practical conversation?</h2>
+        <p className="mt-6 text-white/80 text-lg leading-relaxed">Tell us what is taking too much time, where sales opportunities are being lost, or what your team wants to achieve.</p>
       </div>
       <div className="grid lg:grid-cols-12 gap-10">
-        <article className="lg:col-span-5 bg-white border border-hair p-8 lg:p-10 self-start" data-testid="founder-card">
-          <div className="h-14 w-14 bg-navy text-white font-display font-bold text-lg flex items-center justify-center" aria-hidden="true">NN</div>
-          <h3 className="mt-6 font-display font-extrabold text-navy text-2xl">Nikheel Naidu</h3>
-          <p className="text-teal font-semibold text-sm mt-1">Founder & Business Consultant</p>
-          <p className="mt-5 text-slate-600 text-sm flex gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-teal" /><span>NN Consulting Australia | Sydney, NSW | Servicing Australia-Wide</span></p>
-          <dl className="mt-6 divide-y divide-hair border-t border-hair text-sm">
+        <article className="lg:col-span-5 bg-[#163A5C] border border-white/15 border-l-[3px] border-l-[#7FD0DA] p-8 lg:p-10 self-start" data-testid="founder-card">
+          <div className="h-14 w-14 bg-teal text-white font-display font-bold text-lg flex items-center justify-center" aria-hidden="true">NN</div>
+          <h3 className="mt-6 font-display font-extrabold text-white text-2xl">Nikheel Naidu</h3>
+          <p className="text-[#7FD0DA] font-semibold text-sm mt-1">Founder & Business Consultant</p>
+          <p className="mt-5 text-white/80 text-sm flex gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-[#7FD0DA]" /><span>NN Consulting Australia | Sydney, NSW | Servicing Australia-Wide</span></p>
+          <dl className="mt-6 divide-y divide-white/15 border-t border-white/15 text-sm">
             <div className="py-4 flex items-center justify-between gap-3">
-              <dt className="flex items-center gap-2 text-slate-500"><Phone size={15} />Phone</dt>
-              <dd><a href={`tel:${PHONE_TEL}`} data-testid="contact-phone-link" className="font-semibold text-navy hover:text-teal">{PHONE_DISPLAY}</a></dd>
+              <dt className="flex items-center gap-2 text-white/60"><Phone size={15} />Phone</dt>
+              <dd><a href={`tel:${PHONE_TEL}`} data-testid="contact-phone-link" className="font-semibold text-white hover:text-[#7FD0DA]">{PHONE_DISPLAY}</a></dd>
             </div>
             <div className="py-4 flex flex-wrap items-center justify-between gap-3">
-              <dt className="flex items-center gap-2 text-slate-500"><Mail size={15} />Email</dt>
-              <dd className="flex items-center gap-3 flex-wrap"><a href={`mailto:${EMAIL}`} data-testid="contact-email-link" className="font-semibold text-navy hover:text-teal break-all">{EMAIL}</a><CopyEmail /></dd>
+              <dt className="flex items-center gap-2 text-white/60"><Mail size={15} />Email</dt>
+              <dd className="flex items-center gap-3 flex-wrap"><a href={`mailto:${EMAIL}`} data-testid="contact-email-link" className="font-semibold text-white hover:text-[#7FD0DA] break-all">{EMAIL}</a><CopyEmail dark /></dd>
             </div>
             <div className="py-4 flex items-center justify-between gap-3">
-              <dt className="flex items-center gap-2 text-slate-500"><Linkedin size={15} />LinkedIn</dt>
-              <dd><a href="#" title="LinkedIn page coming soon" data-placeholder="linkedin-url" data-testid="contact-linkedin-link" className="font-semibold text-navy hover:text-teal">Coming soon</a></dd>
+              <dt className="flex items-center gap-2 text-white/60"><Linkedin size={15} />LinkedIn</dt>
+              <dd><a href="#" title="LinkedIn page coming soon" data-placeholder="linkedin-url" data-testid="contact-linkedin-link" className="font-semibold text-white hover:text-[#7FD0DA]">Coming soon</a></dd>
             </div>
           </dl>
         </article>
