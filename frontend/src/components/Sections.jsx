@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Phone, Mail, Copy, Check, Linkedin, ArrowRight, Menu } from "lucide-react";
+import { Phone, Mail, Copy, Check, Linkedin, ArrowRight, Menu, Workflow, TrendingUp, Cpu, Megaphone } from "lucide-react";
+
+const PILLAR_ICONS = [Workflow, TrendingUp, Cpu, Megaphone];
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
 import { Logo } from "./Logo";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
@@ -63,7 +65,7 @@ export const Header = () => (
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }}
               data-testid={`nav-link-${n.id}`}
-              className="text-sm font-medium text-navy/80 hover:text-teal transition-colors duration-200">{n.label}</a>
+              className="text-sm font-medium text-navy/80 hover:text-teal focus:outline-none focus-visible:text-teal transition-colors duration-200">{n.label}</a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -130,6 +132,9 @@ export const Hero = () => (
                 <div key={k} className="flex justify-between py-3 gap-4"><dt className="text-slate-500">{k}</dt><dd className="font-semibold text-navy text-right">{v}</dd></div>
               ))}
             </dl>
+            <p className="-mx-7 -mb-7 mt-5 px-7 py-4 bg-tealsoft border-t border-teal/20 text-sm text-navy" data-testid="glance-footer">
+              <span className="font-display font-extrabold text-teal">First Step:</span> <span className="font-semibold">Free 20-Minute Discovery Call</span>
+            </p>
           </div>
         </aside>
       </div>
@@ -157,7 +162,7 @@ export const Pains = () => (
       <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="pain-grid">
         {PAINS.map((p, i) => (
           <article key={i} data-testid={`pain-card-${i + 1}`}
-            className="group relative bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 p-8 lg:p-12 transition-[box-shadow,transform] duration-300">
+            className="group relative bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
             <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
             <p className="mt-5 text-slate-600 leading-relaxed">{p.a}</p>
           </article>
@@ -172,16 +177,22 @@ export const Capabilities = () => (
     <Wrap>
       <SectionHead id="cap-title" eyebrow="Capabilities" title="Four ways we can help" sub="Commercial and operational thinking in one hands-on partner." />
       <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="capabilities-grid">
-        {PILLARS.map((p) => (
-          <article key={p.n} data-testid={`pillar-${p.n}`} className="group bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 p-8 lg:p-12 transition-[box-shadow,transform] duration-300">
+        {PILLARS.map((p, idx) => {
+          const Icon = PILLAR_ICONS[idx];
+          return (
+          <article key={p.n} data-testid={`pillar-${p.n}`} className="group bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
             <div className="flex items-baseline gap-4">
               <span className="font-display font-extrabold text-6xl text-navy tabular-nums leading-none">{p.n}</span>
               <span className="h-[3px] flex-1 bg-teal" aria-hidden="true" />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-tealsoft self-center" data-testid={`pillar-icon-${p.n}`} aria-hidden="true">
+                <Icon size={24} strokeWidth={1.75} className="text-teal" />
+              </span>
             </div>
             <h3 className="mt-6 font-display font-bold text-navy text-2xl">{p.t}</h3>
             <p className="mt-4 text-slate-600 leading-relaxed">{p.d}</p>
           </article>
-        ))}
+          );
+        })}
       </div>
     </Wrap>
   </section>
