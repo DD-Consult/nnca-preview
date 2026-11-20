@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Phone, Mail, Copy, Check, Linkedin, ArrowRight, Menu, Workflow, TrendingUp, Cpu, Megaphone } from "lucide-react";
+import { Phone, Mail, Copy, Check, Linkedin, ArrowRight, Menu, Workflow, TrendingUp, Cpu, Megaphone, GraduationCap, TrainFront, Truck, HeartPulse, Briefcase } from "lucide-react";
+
+const SECTOR_ICONS = [GraduationCap, TrainFront, Truck, HeartPulse, Briefcase];
 
 const PILLAR_ICONS = [Workflow, TrendingUp, Cpu, Megaphone];
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
@@ -85,8 +87,8 @@ const NPath = "M0 300V0H34L86 200V0H120V300H86L34 100V300Z";
 const HeroGraphic = () => (
   <div className="hidden lg:block lg:col-span-5 relative h-[540px] rise" style={{ animationDelay: "0.2s" }} data-testid="hero-graphic" aria-hidden="true">
     <div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" />
-    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 440 540" preserveAspectRatio="xMidYMid meet" fill="none">
-      <g transform="translate(36 50) scale(1.4)">
+    <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 440 540" preserveAspectRatio="xMinYMin meet" fill="none">
+      <g transform="translate(0.75 50) scale(1.4)">
         <path d={NPath} stroke="#0F2942" strokeWidth="1.2" opacity="0.4" />
         <path d={NPath} transform="translate(150 0)" stroke="#1E7E8B" strokeWidth="1.2" opacity="0.85" />
       </g>
@@ -168,6 +170,7 @@ export const Pains = () => (
         {PAINS.map((p, i) => (
           <article key={i} data-testid={`pain-card-${i + 1}`}
             className="group relative bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
+            <p className="mb-4 font-display text-xs font-extrabold tracking-[0.18em] uppercase text-teal" data-testid={`pain-tag-${i + 1}`}>{p.tag}</p>
             <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
             <p className="mt-5 text-slate-600 leading-relaxed">{p.a}</p>
           </article>
@@ -243,6 +246,10 @@ export const HowWeWork = () => {
               <span className="inline-block bg-white border border-hair text-teal text-xs font-display font-extrabold tracking-[0.18em] uppercase px-3 py-1.5">{m.tag}</span>
               <h4 className="mt-6 font-display font-extrabold text-navy text-3xl lg:text-4xl">{m.t}</h4>
               <p className="mt-5 text-lg text-slate-600 leading-relaxed max-w-xl">{m.d}</p>
+              <div className="mt-8 pt-6 border-t border-navy/15 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6" data-testid="engagement-ideal-for">
+                <span className="shrink-0 font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal border-l-[3px] border-teal pl-3">Ideal for</span>
+                <span className="text-navy font-semibold leading-snug max-w-md">{m.ideal}</span>
+              </div>
             </div>
             <button onClick={() => scrollToId("contact")} data-testid="engagement-cta"
               className="mt-10 self-start inline-flex items-center gap-2 text-navy font-semibold hover:text-teal transition-colors duration-200 border-b border-navy hover:border-teal pb-1">
@@ -260,12 +267,20 @@ export const Sectors = () => (
     <Wrap>
       <SectionHead id="sectors-title" eyebrow="Sectors" title="Built for your business" />
       <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-hair border border-hair" data-testid="sector-list">
-        {SECTORS.map((s, i) => (
-          <li key={s} data-testid={`sector-${i + 1}`} className="bg-white border-l-[3px] border-l-teal p-6 min-h-[150px] flex flex-col justify-between hover:bg-tealsoft transition-colors duration-300">
-            <span className="font-display text-xl font-extrabold text-navy tracking-wider border-b-[3px] border-teal self-start pb-1">0{i + 1}</span>
-            <span className="font-display font-bold text-navy text-lg leading-snug">{s}</span>
+        {SECTORS.map((s, i) => {
+          const Icon = SECTOR_ICONS[i];
+          return (
+          <li key={s} data-testid={`sector-${i + 1}`} className="bg-white border-l-[3px] border-l-teal p-6 min-h-[190px] flex flex-col gap-8 hover:bg-tealsoft transition-colors duration-200">
+            <div className="flex items-start justify-between">
+              <span className="font-display text-xl font-extrabold text-navy tracking-wider border-b-[3px] border-teal pb-1">0{i + 1}</span>
+            </div>
+            <div>
+              <Icon size={20} strokeWidth={1.75} className="text-teal mb-3" data-testid={`sector-icon-${i + 1}`} aria-hidden="true" />
+              <span className="block font-display font-bold text-navy text-lg leading-snug">{s}</span>
+            </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <article className="mt-16 grid lg:grid-cols-12 gap-8 bg-navy text-white p-8 lg:p-14" data-testid="differentiator-callout">
         <div className="lg:col-span-3"><p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-[#7FD0DA]">What sets us apart</p></div>

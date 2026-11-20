@@ -12,10 +12,10 @@ export const NAV = [
 export const TRUST = ["Commercial Growth", "Business Improvement", "Workforce Development", "Practical AI"];
 
 export const PAINS = [
-  { q: "We get enquiries, but we are not following up consistently.", a: "We build structured CRM discipline, sales scripts, and repeatable follow-up campaigns so opportunities don't slip through the cracks." },
-  { q: "Our processes are too manual, and systems do not work well together.", a: "We map workflows, document clear SOPs, and coordinate system improvements across your team." },
-  { q: "We want to use AI but need a practical starting point.", a: "We identify high-value, low-risk AI use cases and coordinate safe, human-led automation workflows." },
-  { q: "Our LinkedIn presence is inconsistent and we do not have the time to manage it.", a: "We create structured executive and company content calendars that build commercial credibility." },
+  { tag: "Sales Follow-Up", q: "We get enquiries, but we are not following up consistently.", a: "We build structured CRM discipline, sales scripts, and repeatable follow-up campaigns so opportunities don't slip through the cracks." },
+  { tag: "Operations & Systems", q: "Our processes are too manual, and systems do not work well together.", a: "We map workflows, document clear SOPs, and coordinate system improvements across your team." },
+  { tag: "Practical AI", q: "We want to use AI but need a practical starting point.", a: "We identify high-value, low-risk AI use cases and coordinate safe, human-led automation workflows." },
+  { tag: "LinkedIn Presence", q: "Our LinkedIn presence is inconsistent and we do not have the time to manage it.", a: "We create structured executive and company content calendars that build commercial credibility." },
 ];
 
 export const PILLARS = [
@@ -33,10 +33,10 @@ export const STEPS = [
 ];
 
 export const MODELS = [
-  { t: "Targeted Sprints", tag: "4–12 weeks", d: "A 4–12 week engagement to address one defined growth or improvement priority." },
-  { t: "Monthly Support", tag: "Ongoing", d: "A predictable allocation of hours for ongoing business development, content delivery, or project coordination." },
-  { t: "Project Coordination", tag: "Cross-functional", d: "Structured support for cross-functional initiatives, system changes, documentation, and external specialist delivery." },
-  { t: "Specialist Collaboration", tag: "Alongside experts", d: "Working alongside your qualified internal or external specialists where deeper technical expertise is needed." },
+  { t: "Targeted Sprints", tag: "4–12 weeks", ideal: "One defined growth or improvement priority.", d: "A 4–12 week engagement to address one defined growth or improvement priority." },
+  { t: "Monthly Support", tag: "Ongoing", ideal: "Ongoing business development, content delivery, or project coordination.", d: "A predictable allocation of hours for ongoing business development, content delivery, or project coordination." },
+  { t: "Project Coordination", tag: "Cross-functional", ideal: "Cross-functional initiatives, system changes, documentation, and external specialist delivery.", d: "Structured support for cross-functional initiatives, system changes, documentation, and external specialist delivery." },
+  { t: "Specialist Collaboration", tag: "Alongside experts", ideal: "Work that needs deeper technical expertise alongside your qualified internal or external specialists.", d: "Working alongside your qualified internal or external specialists where deeper technical expertise is needed." },
 ];
 
 export const SECTORS = [
