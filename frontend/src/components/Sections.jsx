@@ -99,17 +99,17 @@ export const Hero = () => (
     </div>
     <Wrap>
       <div className="relative grid lg:grid-cols-12 gap-12 pt-16 pb-20 lg:pt-28 lg:pb-28">
-        <div className="lg:col-span-8 rise">
+        <div className="lg:col-span-9 rise">
           <p data-testid="hero-eyebrow" className="inline-block bg-tealsoft text-teal border-l-[3px] border-teal font-display text-xs font-extrabold tracking-[0.18em] px-4 py-2.5">
             SYDNEY, NSW • SERVICING AUSTRALIA-WIDE
           </p>
           <h1 id="hero-title" data-testid="hero-title" className="mt-8 font-display font-extrabold text-navy text-4xl sm:text-5xl lg:text-7xl leading-[1.02]">
             Grow smarter.<br /><span className="text-teal">Operate better.</span>
           </h1>
-          <p className="mt-8 text-lg sm:text-xl text-navy font-medium max-w-2xl leading-relaxed">
+          <p className="mt-8 text-lg sm:text-xl text-navy font-medium max-w-3xl leading-relaxed">
             Flexible business improvement, commercial growth, and practical AI support for ambitious Australian businesses.
           </p>
-          <p className="mt-5 text-slate-600 max-w-2xl leading-relaxed">
+          <p className="mt-5 text-slate-600 max-w-3xl leading-relaxed">
             We partner with small and medium-sized organisations that need experienced, hands-on support to improve the way they operate, build stronger sales pipelines, and turn priorities into measurable outcomes—with no large transformation program required to get started.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
@@ -123,17 +123,6 @@ export const Hero = () => (
             </button>
           </div>
         </div>
-        <aside aria-label="Snapshot" className="lg:col-span-4 lg:pt-6 rise" style={{ animationDelay: "0.2s" }}>
-          <div className="relative border border-hair bg-white p-7 pt-8 lg:mt-24 shadow-sm">
-            <span className="absolute inset-x-0 top-0 h-1 bg-teal" aria-hidden="true" />
-            <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal">At a glance</p>
-            <dl className="mt-5 divide-y divide-hair text-sm">
-              {[["Founder", "Nikheel Naidu"], ["Based", "Sydney, NSW"], ["Service area", "Australia-wide"], ["Start with", "One focused conversation"]].map(([k, v]) => (
-                <div key={k} className="flex justify-between py-3 gap-4"><dt className="text-slate-500">{k}</dt><dd className="font-semibold text-navy text-right">{v}</dd></div>
-              ))}
-            </dl>
-          </div>
-        </aside>
       </div>
     </Wrap>
     </div>
