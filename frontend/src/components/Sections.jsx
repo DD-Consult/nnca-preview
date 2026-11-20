@@ -132,9 +132,6 @@ export const Hero = () => (
                 <div key={k} className="flex justify-between py-3 gap-4"><dt className="text-slate-500">{k}</dt><dd className="font-semibold text-navy text-right">{v}</dd></div>
               ))}
             </dl>
-            <p className="-mx-7 -mb-7 mt-5 px-7 py-4 bg-tealsoft border-t border-teal/20 text-sm text-navy" data-testid="glance-footer">
-              <span className="font-display font-extrabold text-teal">First Step:</span> <span className="font-semibold">Free 20-Minute Discovery Call</span>
-            </p>
           </div>
         </aside>
       </div>
