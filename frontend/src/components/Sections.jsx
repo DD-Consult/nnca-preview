@@ -81,7 +81,20 @@ export const Header = () => (
 export const Hero = () => (
   <section id="top" aria-labelledby="hero-title" className="relative bg-white overflow-hidden">
     <div className="relative">
-    <div className="absolute right-0 top-0 h-full w-1/3 bg-tint hidden lg:block" aria-hidden="true" />
+    <div className="absolute right-0 top-0 h-full w-1/3 bg-tint hidden lg:block overflow-hidden border-l border-hair" aria-hidden="true">
+      <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M48 0H0V48" fill="none" stroke="#CBD5E1" strokeWidth="1" opacity="0.6" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hero-grid)" />
+        <line x1="0" y1="100%" x2="100%" y2="0" stroke="#1E7E8B" strokeWidth="1" opacity="0.35" />
+        <line x1="25%" y1="100%" x2="100%" y2="25%" stroke="#1E7E8B" strokeWidth="1" opacity="0.2" />
+        <rect x="60%" y="64%" width="30%" height="22%" fill="none" stroke="#0F2942" strokeWidth="1" opacity="0.25" />
+        <rect x="68%" y="70%" width="30%" height="22%" fill="none" stroke="#1E7E8B" strokeWidth="1" opacity="0.4" />
+      </svg>
+    </div>
     <Wrap>
       <div className="relative grid lg:grid-cols-12 gap-12 pt-16 pb-20 lg:pt-28 lg:pb-28">
         <div className="lg:col-span-8 rise">
@@ -103,13 +116,14 @@ export const Hero = () => (
               Start a Conversation <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </button>
             <button onClick={() => scrollToId("capabilities")} data-testid="hero-secondary-cta"
-              className="border border-navy/30 hover:border-teal hover:text-teal hover:bg-tealsoft text-navy font-semibold px-7 h-14 transition-colors duration-200">
+              className="border border-teal bg-tealsoft text-navy hover:bg-teal hover:text-white font-semibold px-7 h-14 transition-colors duration-200">
               Explore Capabilities
             </button>
           </div>
         </div>
         <aside aria-label="Snapshot" className="lg:col-span-4 lg:pt-6 rise" style={{ animationDelay: "0.2s" }}>
-          <div className="border border-hair bg-white p-7 lg:mt-24">
+          <div className="relative border border-hair bg-white p-7 pt-8 lg:mt-24 shadow-sm">
+            <span className="absolute inset-x-0 top-0 h-1 bg-teal" aria-hidden="true" />
             <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal">At a glance</p>
             <dl className="mt-5 divide-y divide-hair text-sm">
               {[["Founder", "Nikheel Naidu"], ["Based", "Sydney, NSW"], ["Service area", "Australia-wide"], ["Start with", "One focused conversation"]].map(([k, v]) => (
@@ -121,13 +135,13 @@ export const Hero = () => (
       </div>
     </Wrap>
     </div>
-    <div className="relative z-10 w-full border-y border-hair bg-white" data-testid="trust-strip">
+    <div className="relative z-10 w-full bg-navy" data-testid="trust-strip">
       <Wrap>
-        <ul className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5 font-display text-xs sm:text-sm font-semibold tracking-wide text-navy/80">
+        <ul className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 font-display text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-white">
           {TRUST.map((t, i) => (
             <li key={t} className="flex items-center gap-8">
               <span>{t}</span>
-              {i < TRUST.length - 1 && <span className="hidden sm:inline text-teal" aria-hidden="true">•</span>}
+              {i < TRUST.length - 1 && <span className="hidden sm:inline-block h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />}
             </li>
           ))}
         </ul>
