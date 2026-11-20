@@ -14,11 +14,11 @@ export const Eyebrow = ({ children, light = false }) => (
   </p>
 );
 
-const SectionHead = ({ eyebrow, title, sub, id }) => (
+const SectionHead = ({ eyebrow, title, sub, id, light = false }) => (
   <div className="grid lg:grid-cols-12 gap-6 mb-14 lg:mb-20">
     <div className="lg:col-span-7">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 id={id} className="mt-4 font-display font-extrabold text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08]">{title}</h2>
+      <Eyebrow light={light}>{eyebrow}</Eyebrow>
+      <h2 id={id} className={`mt-4 font-display font-extrabold ${light ? "text-white" : "text-navy"} text-3xl sm:text-4xl lg:text-5xl leading-[1.08]`}>{title}</h2>
     </div>
     {sub && <p className="lg:col-span-5 lg:self-end text-slate-600 text-base lg:text-lg leading-relaxed">{sub}</p>}
   </div>
@@ -163,13 +163,13 @@ export const Hero = () => (
 );
 
 export const Pains = () => (
-  <section aria-labelledby="pains-title" className="bg-white py-24 lg:py-32">
+  <section aria-labelledby="pains-title" className="bg-band py-24 lg:py-32">
     <Wrap>
       <SectionHead id="pains-title" eyebrow="Where we start" title="When businesses call us" sub="Practical support for the everyday bottlenecks that slow down growing SMEs." />
       <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="pain-grid">
         {PAINS.map((p, i) => (
           <article key={i} data-testid={`pain-card-${i + 1}`}
-            className="group relative bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
+            className="group relative bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
             <p className="mb-4 font-display text-xs font-extrabold tracking-[0.18em] uppercase text-teal" data-testid={`pain-tag-${i + 1}`}>{p.tag}</p>
             <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
             <p className="mt-5 text-slate-600 leading-relaxed">{p.a}</p>
@@ -181,14 +181,14 @@ export const Pains = () => (
 );
 
 export const Capabilities = () => (
-  <section id="capabilities" aria-labelledby="cap-title" className="bg-tint py-24 lg:py-32 border-y border-hair">
+  <section id="capabilities" aria-labelledby="cap-title" className="bg-white py-24 lg:py-32">
     <Wrap>
       <SectionHead id="cap-title" eyebrow="Capabilities" title="Four ways we can help" sub="Commercial and operational thinking in one hands-on partner." />
       <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="capabilities-grid">
         {PILLARS.map((p, idx) => {
           const Icon = PILLAR_ICONS[idx];
           return (
-          <article key={p.n} data-testid={`pillar-${p.n}`} className="group bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
+          <article key={p.n} data-testid={`pillar-${p.n}`} className="group bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
             <div className="flex items-baseline gap-4">
               <span className="font-display font-extrabold text-6xl text-navy tabular-nums leading-none">{p.n}</span>
               <span className="h-[3px] flex-1 bg-teal" aria-hidden="true" />
@@ -206,26 +206,32 @@ export const Capabilities = () => (
   </section>
 );
 
-export const HowWeWork = () => {
+export const HowWeWork = () => (
+  <section id="how-we-work" aria-labelledby="how-title" className="bg-navy py-24 lg:py-32">
+    <Wrap>
+      <SectionHead light id="how-title" eyebrow="How we work" title="Flexible support, without unnecessary complexity" />
+      <ol className="grid md:grid-cols-4" data-testid="process-stepper">
+          {STEPS.map((s, i) => (
+            <li key={s.n} data-testid={`step-${s.n}`} className="relative pt-8 pb-10 md:pr-8">
+              <span className="absolute top-0 left-0 h-1 w-full bg-white/15" aria-hidden="true" />
+              <span className="absolute top-0 left-0 h-1 bg-teal" style={{ width: `${((i + 1) / 4) * 100}%`, maxWidth: "100%" }} aria-hidden="true" />
+              <span className="inline-flex h-11 w-11 items-center justify-center bg-teal text-white font-display font-extrabold text-sm tracking-wider">{s.n}</span>
+              <h3 className="mt-4 font-display font-extrabold text-white text-xl">{s.t}</h3>
+              <p className="mt-3 text-slate-300 text-sm leading-relaxed">{s.d}</p>
+            </li>
+          ))}
+      </ol>
+    </Wrap>
+  </section>
+);
+
+export const Engagement = () => {
   const [active, setActive] = useState(0);
   const m = MODELS[active];
   return (
-    <section id="how-we-work" aria-labelledby="how-title" className="bg-white py-24 lg:py-32">
+    <section id="engagement" aria-label="Engagement models" className="bg-white py-24 lg:py-32">
       <Wrap>
-        <SectionHead id="how-title" eyebrow="How we work" title="Flexible support, without unnecessary complexity" />
-        <ol className="grid md:grid-cols-4 border-t border-hair" data-testid="process-stepper">
-          {STEPS.map((s, i) => (
-            <li key={s.n} data-testid={`step-${s.n}`} className="relative pt-8 pb-10 md:pr-8">
-              <span className="absolute top-0 left-0 h-1 w-full bg-navy/15" aria-hidden="true" />
-              <span className="absolute top-0 left-0 h-1 bg-teal" style={{ width: `${((i + 1) / 4) * 100}%`, maxWidth: "100%" }} aria-hidden="true" />
-              <span className="inline-flex h-11 w-11 items-center justify-center bg-navy text-white font-display font-extrabold text-sm tracking-wider">{s.n}</span>
-              <h3 className="mt-4 font-display font-extrabold text-navy text-xl">{s.t}</h3>
-              <p className="mt-3 text-slate-600 text-sm leading-relaxed">{s.d}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-20 grid lg:grid-cols-12 gap-10" data-testid="engagement-selector">
+        <div className="grid lg:grid-cols-12 gap-10" data-testid="engagement-selector">
           <div className="lg:col-span-4">
             <Eyebrow>Engagement models</Eyebrow>
             <h3 className="mt-4 font-display font-bold text-navy text-2xl">Choose the shape that fits.</h3>
@@ -241,9 +247,9 @@ export const HowWeWork = () => {
             </div>
           </div>
           <div id="model-panel" role="tabpanel" aria-labelledby={`tab-${active}`} data-testid="engagement-panel"
-            className="lg:col-span-8 border border-hair bg-tint p-8 lg:p-14 flex flex-col justify-between min-h-[280px]">
+            className="lg:col-span-8 border border-teal/25 border-t-4 border-t-navy bg-tealsoft p-8 lg:p-14 flex flex-col justify-between min-h-[280px]">
             <div key={active} className="rise">
-              <span className="inline-block bg-white border border-hair text-teal text-xs font-display font-extrabold tracking-[0.18em] uppercase px-3 py-1.5">{m.tag}</span>
+              <span className="inline-block bg-white border border-teal/30 text-teal text-xs font-display font-extrabold tracking-[0.18em] uppercase px-3 py-1.5">{m.tag}</span>
               <h4 className="mt-6 font-display font-extrabold text-navy text-3xl lg:text-4xl">{m.t}</h4>
               <p className="mt-5 text-lg text-slate-600 leading-relaxed max-w-xl">{m.d}</p>
               <div className="mt-8 pt-6 border-t border-navy/15 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6" data-testid="engagement-ideal-for">
@@ -263,7 +269,7 @@ export const HowWeWork = () => {
 };
 
 export const Sectors = () => (
-  <section id="sectors" aria-labelledby="sectors-title" className="bg-tint py-24 lg:py-32 border-y border-hair">
+  <section id="sectors" aria-labelledby="sectors-title" className="bg-band py-24 lg:py-32 border-y border-hair">
     <Wrap>
       <SectionHead id="sectors-title" eyebrow="Sectors" title="Built for your business" />
       <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-hair border border-hair" data-testid="sector-list">

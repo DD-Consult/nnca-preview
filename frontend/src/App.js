@@ -1,5 +1,5 @@
 import "@/App.css";
-import { Header, Hero, Pains, Capabilities, HowWeWork, Sectors, Footer } from "@/components/Sections";
+import { Header, Hero, Pains, Capabilities, HowWeWork, Engagement, Sectors, Footer } from "@/components/Sections";
 import { Faq, Contact } from "@/components/Contact";
 
 function App() {
@@ -11,6 +11,7 @@ function App() {
         <Pains />
         <Capabilities />
         <HowWeWork />
+        <Engagement />
         <Sectors />
         <Faq />
         <Contact />

@@ -23,6 +23,7 @@ module.exports = {
         teal: '#1E7E8B',
         tealsoft: '#E6F4F6',
         tint: '#F1F5F9',
+        band: '#E8EEF5',
         hair: '#E2E8F0',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
