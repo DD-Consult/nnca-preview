@@ -136,7 +136,7 @@ export const Contact = () => (
             </div>
             <div className="py-4 flex items-center justify-between gap-3">
               <dt className="flex items-center gap-2 text-slate-500"><Linkedin size={15} />LinkedIn</dt>
-              <dd><a href="#" title="LinkedIn page coming soon" data-placeholder="linkedin-url" data-testid="contact-linkedin-link" className="font-semibold text-navy hover:text-teal">View profile</a></dd>
+              <dd><a href="#" title="LinkedIn page coming soon" data-placeholder="linkedin-url" data-testid="contact-linkedin-link" className="font-semibold text-navy hover:text-teal">Coming soon</a></dd>
             </div>
           </dl>
         </article>

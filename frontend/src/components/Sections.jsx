@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Phone, Mail, Copy, Check, Linkedin, ArrowRight } from "lucide-react";
+import { Phone, Mail, Copy, Check, Linkedin, ArrowRight, Menu } from "lucide-react";
+import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
 import { Logo } from "./Logo";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
 
@@ -19,10 +20,42 @@ const SectionHead = ({ eyebrow, title, sub, id }) => (
 
 const Wrap = ({ children }) => <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">{children}</div>;
 
+const MobileMenu = () => {
+  const [open, setOpen] = useState(false);
+  const [target, setTarget] = useState(null);
+  const go = (id) => { setTarget(id); setOpen(false); };
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button className="md:hidden h-11 w-11 flex items-center justify-center border border-hair text-navy hover:bg-tealsoft transition-colors duration-200" aria-label="Open menu" data-testid="mobile-menu-button">
+          <Menu size={22} />
+        </button>
+      </SheetTrigger>
+      <SheetContent side="right" className="bg-white w-[85vw] max-w-sm p-0 border-l border-hair" data-testid="mobile-menu-drawer"
+        onCloseAutoFocus={(e) => { if (target) { e.preventDefault(); const id = target; setTarget(null); setTimeout(() => scrollToId(id), 50); } }}>
+        <SheetTitle className="sr-only">Menu</SheetTitle>
+        <SheetDescription className="sr-only">Site navigation</SheetDescription>
+        <nav aria-label="Mobile" className="pt-16 px-6">
+          {NAV.map((n, i) => (
+            <button key={n.id} onClick={() => go(n.id)} data-testid={`mobile-nav-${n.id}`}
+              className="w-full flex items-baseline gap-4 py-5 border-b border-hair text-left font-display font-bold text-xl text-navy hover:text-teal transition-colors duration-200">
+              <span className="text-xs text-teal tabular-nums">0{i + 1}</span>{n.label}
+            </button>
+          ))}
+          <button onClick={() => go("contact")} data-testid="mobile-nav-cta"
+            className="mt-8 w-full bg-navy hover:bg-teal text-white font-semibold h-14 transition-colors duration-200">
+            Start a Conversation
+          </button>
+        </nav>
+      </SheetContent>
+    </Sheet>
+  );
+};
+
 export const Header = () => (
-  <header className="sticky top-0 z-50 bg-white/95 border-b border-hair" data-testid="site-header">
+  <header className="sticky top-0 z-50 bg-white border-b border-hair" data-testid="site-header">
     <Wrap>
-      <div className="flex items-center justify-between h-[72px]">
+      <div className="flex items-center justify-between h-[72px] gap-3">
         <a href="#top" aria-label="NN Consulting Australia home"><Logo /></a>
         <nav aria-label="Primary" className="hidden md:flex items-center gap-9">
           {NAV.map((n) => (
@@ -31,10 +64,13 @@ export const Header = () => (
               className="text-sm font-medium text-navy/80 hover:text-teal transition-colors duration-200">{n.label}</a>
           ))}
         </nav>
-        <button onClick={() => scrollToId("contact")} data-testid="header-cta-button"
-          className="bg-navy hover:bg-teal text-white text-sm font-semibold px-4 sm:px-6 h-11 transition-colors duration-200">
-          Start a Conversation
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={() => scrollToId("contact")} data-testid="header-cta-button"
+            className="hidden sm:block bg-navy hover:bg-teal text-white text-sm font-semibold px-6 h-11 transition-colors duration-200">
+            Start a Conversation
+          </button>
+          <MobileMenu />
+        </div>
       </div>
     </Wrap>
   </header>
@@ -42,6 +78,7 @@ export const Header = () => (
 
 export const Hero = () => (
   <section id="top" aria-labelledby="hero-title" className="relative bg-white overflow-hidden">
+    <div className="relative">
     <div className="absolute right-0 top-0 h-full w-1/3 bg-tint hidden lg:block" aria-hidden="true" />
     <Wrap>
       <div className="relative grid lg:grid-cols-12 gap-12 pt-16 pb-20 lg:pt-28 lg:pb-28">
@@ -81,7 +118,8 @@ export const Hero = () => (
         </aside>
       </div>
     </Wrap>
-    <div className="border-y border-hair bg-tint" data-testid="trust-strip">
+    </div>
+    <div className="relative z-10 w-full border-y border-hair bg-white" data-testid="trust-strip">
       <Wrap>
         <ul className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5 font-display text-xs sm:text-sm font-semibold tracking-wide text-navy/80">
           {TRUST.map((t, i) => (
