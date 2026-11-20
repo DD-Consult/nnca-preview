@@ -51,7 +51,7 @@ const Field = ({ label, name, error, children }) => (
   </div>
 );
 
-const inputCls = "w-full h-12 px-4 bg-white border border-hair text-navy placeholder:text-slate-400 focus:outline-none focus:border-teal focus:ring-2 focus:ring-tealsoft transition-colors duration-200";
+const inputCls = "w-full h-12 px-4 bg-white border border-[#CBD5E1] text-navy placeholder:text-slate-400 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal transition-colors duration-200";
 
 const LeadForm = () => {
   const [v, setV] = useState(empty);
@@ -86,7 +86,8 @@ const LeadForm = () => {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="border border-hair bg-white p-6 sm:p-10 space-y-5" data-testid="enquiry-form">
+    <form onSubmit={submit} noValidate className="relative border border-[#CBD5E1] bg-tint p-6 sm:p-10 pt-8 sm:pt-12 space-y-5" data-testid="enquiry-form">
+      <span className="absolute inset-x-0 top-0 h-1 bg-teal" aria-hidden="true" />
       <div className="grid sm:grid-cols-2 gap-5">
         <Field label="Full Name" name="full_name" error={errors.full_name}><input id="full_name" data-testid="input-full-name" className={inputCls} value={v.full_name} onChange={set("full_name")} autoComplete="name" /></Field>
         <Field label="Company Name" name="company" error={errors.company}><input id="company" data-testid="input-company" className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" /></Field>
@@ -104,7 +105,7 @@ const LeadForm = () => {
       </Field>
       {status === "error" && <p className="text-sm text-red-600" data-testid="enquiry-error" role="alert">Something went wrong sending your enquiry. Please try again or email {EMAIL}.</p>}
       <button type="submit" disabled={status === "sending"} data-testid="enquiry-submit-button"
-        className="w-full sm:w-auto bg-navy hover:bg-teal disabled:opacity-60 text-white font-semibold px-10 h-14 transition-colors duration-200">
+        className="w-full sm:w-auto bg-teal hover:bg-navy disabled:opacity-60 text-white font-semibold px-10 h-14 transition-colors duration-200">
         {status === "sending" ? "Sending…" : "Send Enquiry"}
       </button>
     </form>
