@@ -1,0 +1,32 @@
+{
+  "summary": "Comprehensive backend + frontend testing of the NNCA single-page B2B landing. 11/11 backend pytest cases pass (POST /api/enquiries happy path, 422 for invalid email/missing fields/short message/short name/bad priority, plus static files /robots.txt, /sitemap.xml, /llms.txt, and index.html SEO/JSON-LD). Frontend Playwright flow verified on desktop (1920x1080) and mobile (390x844): header + nav links, smooth-scroll CTA, single H1 'Grow smarter. Operate better.', eyebrow, trust strip, 4 pain cards, 4 pillars (01-04), 4 process steps, engagement tabs 1-4 swap panel content, 5 sectors + differentiator callout, 5 FAQ accordion items with working expand/collapse, phone tel:0452543330, mailto link, copy-email shows 'Copied' feedback, LinkedIn placeholder href='#' with data-placeholder='linkedin-url' and title, lead form shows 5 validation errors on empty submit, email error on invalid email, success state (enquiry-success) after valid submit. Sticky header stays at top:0 both desktop and mobile after scroll (position: sticky, top: 0, no observed offset). No horizontal overflow at 390px.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Sticky header (all screens)", "issues": ["Header uses bg-white/95 (95% opacity) so underlying section text can faintly show through when scrolled — purely cosmetic, not an offset. Reporter mentioned possible top-offset after scrollIntoView; confirmed header stays at top:0 (position:sticky) consistently — no offset bug."]},
+      {"screen": "Mobile (<768px)", "issues": ["Primary nav links are hidden on mobile (hidden md:flex) and no hamburger menu is provided; only the 'Start a Conversation' CTA is reachable from the mobile header. Users on phones cannot jump to Capabilities/How We Work/Sectors/FAQ from the header. Consider a mobile menu or in-page anchor list."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_enquiries.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: add a mobile hamburger/menu so nav links are reachable on <768px viewports.",
+    "Optional: canonical URL is a placeholder (href='https://www.example.com.au/' with data-placeholder='canonical-url'). Replace before production.",
+    "Optional: LinkedIn href='#' is intentional placeholder — replace when URL is ready."
+  ],
+  "critical_code_review_comments": [
+    "server.py uses deprecated FastAPI @app.on_event hooks; migrate to lifespan context manager for FastAPI >=0.109.",
+    "ensure_indexes creates each IndexModel in its own call rather than batching them (minor perf nit).",
+    "No rate limiting on POST /api/enquiries — publicly exposed endpoint is a spam risk; consider IP-based throttling or captcha."
+  ],
+  "updated_files": ["/app/backend/tests/test_enquiries.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Two TEST_ enquiry records were inserted via POST /api/enquiries during testing (TEST_Jane Doe and TEST_John). No DELETE endpoint exists to clean them up; they are harmless test rows with 'TEST_' prefixed names and test_* emails. Flag for main agent if cleanup matters.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All happy-path and validation flows are passing. Backend has only POST /api/enquiries + GET /api/. No auth. Test file: /app/backend/tests/test_enquiries.py. REACT_APP_BACKEND_URL points to the preview emergentagent host. Sticky header offset concern mentioned by main agent was investigated and not reproducible (top:0 confirmed via getBoundingClientRect)."
+}
