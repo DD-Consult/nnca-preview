@@ -1,0 +1,22 @@
+{
+  "summary": "Motion-layer regression testing of NNCA single-page landing. All requested motion features verified on desktop (1920x1080) and mobile (390x844), with and without prefers-reduced-motion. Lenis smooth scroll runs (window.__lenis truthy); scroll-progress bar grows from 0 to full viewport width as page scrolls; trust-strip marquee animates (CSS keyframe 'marquee' running, duration 60s) with 6 .marquee-set children (first visible, 5 duplicates aria-hidden=true) containing all four phrases (COMMERCIAL GROWTH, BUSINESS IMPROVEMENT, WORKFORCE DEVELOPMENT, PRACTICAL AI). Single h1 'Grow smarter. Operate better.' present, with correct counts: 4 pain cards (pain-card-1..4), 4 pillars (pillar-01..04), 4 process steps (step-01..04), 4 engagement tabs (engagement-tab-1..4 swap engagement-panel content), 5 sectors (sector-1..5), 5 FAQ items (faq-item-1..5) with working expand/collapse via aria-expanded. Anchor navigation glides to section with top ~= 80px under sticky header for nav-link-capabilities, nav-link-how-we-work, nav-link-sectors, nav-link-faq, and header-cta-button. Mobile: no horizontal overflow at 390px; mobile-menu-button opens drawer and stops Lenis (window.__lenis.isStopped true, body overflow hidden); clicking mobile-nav-faq closes drawer, scrolls to FAQ top 79.78 and restarts Lenis. Enquiry form: empty submit shows 5 error-* elements; valid submit returns enquiry-success (POST /api/enquiries reached). prefers-reduced-motion emulation: window.__lenis is null, marquee-track animation 'none' with only first set display:flex (others display:none), h1/pain/pillar opacity all 1. No console errors on desktop or mobile motion run.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_enquiries.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "motion.jsx Reveal/Intro components use motion[as] indexing — safe but not typed; fine for current usage.",
+    "App.js: Lenis setup only runs on mount; if user toggles OS reduced-motion at runtime it won't re-init/destroy. Acceptable for a landing page.",
+    "Two TEST_ enquiry rows from iteration_1 and additional ones added by this run remain in Mongo (no DELETE endpoint). Low priority."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Submitted 1 additional TEST_Motion_<ts> enquiry via POST /api/enquiries during form validation test. No DELETE endpoint; rows are prefixed TEST_ and harmless.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Motion regressions all pass. Key testids: scroll-progress, trust-strip (.marquee-track, .marquee-set), pain-card-1..4, pillar-01..04, step-01..04, engagement-tab-1..4, engagement-panel, sector-1..5, faq-item-1..5 (1-indexed, not 0), mobile-menu-button, mobile-nav-faq (and other mobile-nav-*), header-cta-button, nav-link-capabilities/how-we-work/sectors/faq, enquiry-submit, input-name/email/company/phone/message/priority, enquiry-success, error-*. Note FAQ/sectors/pains/steps all use 1-based indexing. Clicking via page.click with Lenis works but using element.click() through evaluate also reliable. Reduced-motion emulation: use page.emulate_media(reduced_motion='reduce') and reload."
+}

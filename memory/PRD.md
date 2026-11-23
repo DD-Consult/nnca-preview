@@ -14,3 +14,7 @@ Clean, editorial-style, single-page B2B consulting landing page for NN Consultin
 - P1: Replace placeholders (canonical URL, sitemap/robots domain, LinkedIn URL)
 - P2: Rate limiting/captcha on enquiries; email notification to Nik; admin view of enquiries
 - P2: Service subpages, sector deep-dives, case studies
+
+## Update — Scroll motion layer (2026-07)
+- Added Lenis smooth scrolling, teal scroll-progress bar, hero line-by-line entrance + parallax/tilt, reveals on all sections, capabilities rule-draw, navy process fill, trust-strip marquee, micro-interactions; reduced-motion safe. Tested (iteration_2): all pass.
+- Hero redesigned with brand graphic; navy How We Work band; Engagement split into own section; contact + footer navy.
