@@ -187,18 +187,25 @@ export const Hero = () => (
 export const Pains = () => (
   <section aria-labelledby="pains-title" className="bg-band py-24 lg:py-32">
     <Wrap>
-      <SectionHead id="pains-title" eyebrow="Where we start" title="When businesses call us" sub="Practical support for the everyday bottlenecks that slow down growing SMEs." />
-      <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="pain-grid">
-        {PAINS.map((p, i) => (
-          <Reveal key={i} delay={(i % 2) * 0.1 + Math.floor(i / 2) * 0.12} className="h-full">
-          <article data-testid={`pain-card-${i + 1}`}
-            className="group relative h-full bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:bg-tealsoft hover:border-teal p-8 lg:p-12 transition-[background-color,border-color,box-shadow] duration-200 ease-in-out">
-            <p className="mb-4 font-display text-xs font-extrabold tracking-[0.18em] uppercase text-teal" data-testid={`pain-tag-${i + 1}`}>{p.tag}</p>
-            <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
-            <p className="mt-5 text-slate-600 leading-relaxed">{p.a}</p>
-          </article>
-          </Reveal>
-        ))}
+      <div className="grid lg:grid-cols-[35fr_65fr] gap-12 lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start" data-testid="pains-intro">
+          <Eyebrow>Where we start</Eyebrow>
+          <h2 id="pains-title" className="mt-4 font-display font-extrabold text-navy text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl leading-[1.08] text-balance"><MaskLine delay={0.1}>When businesses call us</MaskLine></h2>
+          <Reveal as="p" delay={0.25} className="mt-6 text-slate-600 text-base lg:text-lg leading-relaxed max-w-md">Practical support for the everyday bottlenecks that slow down growing SMEs.</Reveal>
+        </div>
+        <div className="border-t border-[#CBD5E1]" data-testid="pain-grid">
+          {PAINS.map((p, i) => (
+            <Reveal key={i} delay={i * 0.1}>
+              <article data-testid={`pain-card-${i + 1}`}
+                className="group relative border-b border-[#CBD5E1] px-6 lg:px-9 py-9 hover:bg-tealsoft transition-colors duration-200 ease-in-out">
+                <span className="absolute left-0 inset-y-0 w-[3px] bg-teal opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out" aria-hidden="true" />
+                <p className="mb-4 font-display text-xs font-extrabold tracking-[0.18em] uppercase text-teal" data-testid={`pain-tag-${i + 1}`}>{p.tag}</p>
+                <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
+                <p className="mt-4 text-slate-600 leading-relaxed max-w-2xl">{p.a}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </Wrap>
   </section>
