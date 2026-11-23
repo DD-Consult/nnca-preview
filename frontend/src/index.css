@@ -8,10 +8,8 @@ html {
 
 @layer components {
     .btn-lift {
-        transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
     }
-    .btn-lift:hover { transform: translateY(-2px); }
-    .btn-lift:active { transform: translateY(0) scale(0.99); }
 }
 
 .marquee-track {
@@ -54,7 +52,6 @@ h1, h2, h3, h4 {
     .rise { animation: none; }
     .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
     .marquee-set:not(:first-child) { display: none; }
-    .btn-lift:hover, .btn-lift:active { transform: none; }
 }
 
 code {

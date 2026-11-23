@@ -5,7 +5,7 @@ const SECTOR_ICONS = [GraduationCap, TrainFront, Truck, HeartPulse, Briefcase];
 
 const PILLAR_ICONS = [Workflow, TrendingUp, Cpu, Megaphone];
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
-import { motion, useScroll, useSpring, useTransform, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { Logo } from "./Logo";
 import { Reveal, Intro, MaskLine, DrawRule } from "./motion";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
@@ -99,21 +99,9 @@ const HeroGraphic = () => {
   const yBlock = useTransform(scrollY, [0, 700], [0, 36]);
   const yTop = useTransform(scrollY, [0, 700], [0, -24]);
   const yBottom = useTransform(scrollY, [0, 700], [0, -46]);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-4, 4]), { stiffness: 70, damping: 18 });
-  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [3, -3]), { stiffness: 70, damping: 18 });
-  const onMove = (e) => {
-    if (reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const onLeave = () => { mx.set(0); my.set(0); };
   const par = (y) => (reduce ? {} : { y });
   return (
-    <Intro delay={0.5} y={30} className="hidden lg:block lg:col-span-5 relative h-[540px]" style={{ perspective: 1200 }}
-      data-testid="hero-graphic" aria-hidden="true" onMouseMove={onMove} onMouseLeave={onLeave}>
+    <Intro delay={0.5} y={30} className="hidden lg:block lg:col-span-5 relative h-[540px]" data-testid="hero-graphic" aria-hidden="true">
       <motion.div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" style={par(yBlock)} />
       <motion.svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 440 540" preserveAspectRatio="xMinYMin meet" fill="none" style={par(yNN)}>
         <g transform="translate(0.75 50) scale(1.4)">
@@ -121,7 +109,7 @@ const HeroGraphic = () => {
           <path d={NPath} transform="translate(150 0)" stroke="#1E7E8B" strokeWidth="1.2" opacity="0.85" />
         </g>
       </motion.svg>
-      <motion.div className="absolute inset-0" style={reduce ? {} : { rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}>
+      <div className="absolute inset-0">
         <motion.div className="absolute left-0 top-0 w-[76%] bg-navy text-white p-7 border-t-4 border-teal shadow-sm" style={par(yTop)}>
           <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-[#7FD0DA]">Practical Execution</p>
           <p className="mt-3 font-display font-bold text-xl leading-snug">From bottleneck to measurable outcome in 4–12 week sprints.</p>
@@ -130,7 +118,7 @@ const HeroGraphic = () => {
           <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal">One Hands-On Partner</p>
           <p className="mt-3 font-display font-bold text-xl leading-snug text-navy">Commercial growth, process improvement, and safe, human-led AI.</p>
         </motion.div>
-      </motion.div>
+      </div>
     </Intro>
   );
 };
@@ -167,7 +155,7 @@ export const Hero = () => (
           <Intro delay={0.9} className="mt-10 flex flex-wrap gap-4">
             <button onClick={() => scrollToId("contact")} data-testid="hero-primary-cta"
               className="btn-lift group inline-flex items-center gap-2 bg-navy hover:bg-teal text-white font-semibold px-7 h-14">
-              Start a Conversation <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+              Start a Conversation <ArrowRight size={18} />
             </button>
             <button onClick={() => scrollToId("capabilities")} data-testid="hero-secondary-cta"
               className="btn-lift border border-teal bg-tealsoft text-navy hover:bg-teal hover:text-white font-semibold px-7 h-14">
@@ -204,7 +192,7 @@ export const Pains = () => (
         {PAINS.map((p, i) => (
           <Reveal key={i} delay={(i % 2) * 0.1 + Math.floor(i / 2) * 0.12} className="h-full">
           <article data-testid={`pain-card-${i + 1}`}
-            className="group relative h-full bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
+            className="group relative h-full bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:bg-tealsoft hover:border-teal p-8 lg:p-12 transition-[background-color,border-color,box-shadow] duration-200 ease-in-out">
             <p className="mb-4 font-display text-xs font-extrabold tracking-[0.18em] uppercase text-teal" data-testid={`pain-tag-${i + 1}`}>{p.tag}</p>
             <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
             <p className="mt-5 text-slate-600 leading-relaxed">{p.a}</p>
@@ -225,7 +213,7 @@ export const Capabilities = () => (
           const Icon = PILLAR_ICONS[idx];
           return (
           <Reveal key={p.n} delay={(idx % 2) * 0.1 + Math.floor(idx / 2) * 0.12} className="h-full">
-          <article data-testid={`pillar-${p.n}`} className="group h-full bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
+          <article data-testid={`pillar-${p.n}`} className="group h-full bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:bg-tealsoft hover:border-teal p-8 lg:p-12 transition-[background-color,border-color,box-shadow] duration-200 ease-in-out">
             <div className="flex items-baseline gap-4">
               <span className="font-display font-extrabold text-6xl text-navy tabular-nums leading-none">{p.n}</span>
               <DrawRule className="block h-[3px] flex-1 bg-teal" delay={0.35 + (idx % 2) * 0.1 + Math.floor(idx / 2) * 0.12} />
@@ -290,7 +278,7 @@ export const Engagement = () => {
               {MODELS.map((x, i) => (
                 <button key={x.t} role="tab" aria-selected={active === i} id={`tab-${i}`} aria-controls="model-panel"
                   data-testid={`engagement-tab-${i + 1}`} onClick={() => setActive(i)}
-                  className={`w-full flex items-center justify-between text-left px-4 py-4 border-b border-hair font-display font-semibold transition-[padding,background-color,color] duration-200 border-l-[3px] ${active === i ? "border-l-teal bg-tealsoft text-navy" : "border-l-transparent text-navy/70 hover:bg-tint hover:text-navy hover:pl-5"}`}>
+                  className={`w-full flex items-center justify-between text-left px-4 py-4 border-b border-hair font-display font-semibold transition-[background-color,border-color,box-shadow,color] duration-200 ease-in-out border-l-[3px] ${active === i ? "border-l-teal bg-tealsoft text-navy" : "border-l-transparent text-navy/70 hover:bg-tealsoft hover:text-navy hover:border-l-teal hover:border-b-teal hover:shadow-sm"}`}>
                   <span>{x.t}</span>
                   <span className="text-sm text-teal font-extrabold tabular-nums">0{i + 1}</span>
                 </button>
@@ -327,13 +315,13 @@ export const Sectors = () => (
         {SECTORS.map((s, i) => {
           const Icon = SECTOR_ICONS[i];
           return (
-          <Reveal as="li" key={s} delay={i * 0.09} data-testid={`sector-${i + 1}`} className="bg-white border-l-[3px] border-l-teal p-6 min-h-[190px] flex flex-col gap-8 hover:bg-tealsoft transition-colors duration-200">
+          <Reveal as="li" key={s} delay={i * 0.09} data-testid={`sector-${i + 1}`} className="bg-white border-l-[3px] border-l-teal p-6 min-h-[190px] group flex flex-col gap-8 hover:bg-tealsoft hover:shadow-[inset_0_0_0_1px_#1E7E8B] transition-[background-color,box-shadow] duration-200 ease-in-out">
             <div className="flex items-start justify-between">
               <span className="font-display text-xl font-extrabold text-navy tracking-wider border-b-[3px] border-teal pb-1">0{i + 1}</span>
             </div>
             <div>
               <Icon size={20} strokeWidth={1.75} className="text-teal mb-3" data-testid={`sector-icon-${i + 1}`} aria-hidden="true" />
-              <span className="block font-display font-bold text-navy text-lg leading-snug">{s}</span>
+              <span className="block font-display font-bold text-navy group-hover:text-teal text-lg leading-snug transition-colors duration-200">{s}</span>
             </div>
           </Reveal>
           );

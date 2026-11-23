@@ -18,8 +18,8 @@ export const Faq = () => (
       <div className="lg:col-span-8">
         <Accordion type="single" collapsible defaultValue="faq-0" className="border-t border-hair" data-testid="faq-accordion">
           {FAQS.map((f, i) => (
-            <Reveal key={f.q} delay={i * 0.08}><AccordionItem value={`faq-${i}`} className="border-b border-hair" data-testid={`faq-item-${i + 1}`}>
-              <AccordionTrigger className="py-6 text-left font-display font-bold text-navy text-lg hover:no-underline hover:text-teal" data-testid={`faq-trigger-${i + 1}`}>
+            <Reveal key={f.q} delay={i * 0.08}><AccordionItem value={`faq-${i}`} className="group border-b border-hair px-4 hover:bg-tealsoft hover:border-b-teal transition-[background-color,border-color] duration-200 ease-in-out" data-testid={`faq-item-${i + 1}`}>
+              <AccordionTrigger className="py-6 text-left font-display font-bold text-navy text-lg hover:no-underline group-hover:text-teal transition-colors duration-200" data-testid={`faq-trigger-${i + 1}`}>
                 <span className="pr-4">{f.q}</span>
               </AccordionTrigger>
               <AccordionContent className="text-slate-600 text-base leading-relaxed pb-6 max-w-2xl">{f.a}</AccordionContent>
