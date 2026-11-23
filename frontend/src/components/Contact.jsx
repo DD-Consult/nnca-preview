@@ -3,6 +3,7 @@ import axios from "axios";
 import { Phone, Mail, Linkedin, MapPin, CheckCircle2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Eyebrow, CopyEmail } from "./Sections";
+import { Reveal, MaskLine } from "./motion";
 import { FAQS, PRIORITIES, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -12,17 +13,17 @@ export const Faq = () => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid lg:grid-cols-12 gap-12">
       <div className="lg:col-span-4">
         <Eyebrow>FAQ</Eyebrow>
-        <h2 id="faq-title" className="mt-4 font-display font-extrabold text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08]">Common questions</h2>
+        <h2 id="faq-title" className="mt-4 font-display font-extrabold text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08]"><MaskLine delay={0.1}>Common questions</MaskLine></h2>
       </div>
       <div className="lg:col-span-8">
         <Accordion type="single" collapsible defaultValue="faq-0" className="border-t border-hair" data-testid="faq-accordion">
           {FAQS.map((f, i) => (
-            <AccordionItem key={f.q} value={`faq-${i}`} className="border-b border-hair" data-testid={`faq-item-${i + 1}`}>
+            <Reveal key={f.q} delay={i * 0.08}><AccordionItem value={`faq-${i}`} className="border-b border-hair" data-testid={`faq-item-${i + 1}`}>
               <AccordionTrigger className="py-6 text-left font-display font-bold text-navy text-lg hover:no-underline hover:text-teal" data-testid={`faq-trigger-${i + 1}`}>
                 <span className="pr-4">{f.q}</span>
               </AccordionTrigger>
               <AccordionContent className="text-slate-600 text-base leading-relaxed pb-6 max-w-2xl">{f.a}</AccordionContent>
-            </AccordionItem>
+            </AccordionItem></Reveal>
           ))}
         </Accordion>
       </div>
@@ -105,7 +106,7 @@ const LeadForm = () => {
       </Field>
       {status === "error" && <p className="text-sm text-red-600" data-testid="enquiry-error" role="alert">Something went wrong sending your enquiry. Please try again or email {EMAIL}.</p>}
       <button type="submit" disabled={status === "sending"} data-testid="enquiry-submit-button"
-        className="w-full sm:w-auto bg-teal hover:bg-navy disabled:opacity-60 text-white font-semibold px-10 h-14 transition-colors duration-200">
+        className="btn-lift w-full sm:w-auto bg-teal hover:bg-navy disabled:opacity-60 text-white font-semibold px-10 h-14">
         {status === "sending" ? "Sending…" : "Send Enquiry"}
       </button>
     </form>
@@ -117,11 +118,11 @@ export const Contact = () => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <div className="max-w-3xl mb-14">
         <Eyebrow light>Contact</Eyebrow>
-        <h2 id="contact-title" className="mt-4 font-display font-extrabold text-white text-3xl sm:text-4xl lg:text-5xl leading-[1.08]">Ready for a practical conversation?</h2>
-        <p className="mt-6 text-white/80 text-lg leading-relaxed">Tell us what is taking too much time, where sales opportunities are being lost, or what your team wants to achieve.</p>
+        <h2 id="contact-title" className="mt-4 font-display font-extrabold text-white text-3xl sm:text-4xl lg:text-5xl leading-[1.08]"><MaskLine delay={0.1}>Ready for a practical{" "}</MaskLine><MaskLine delay={0.22}>conversation?</MaskLine></h2>
+        <Reveal as="p" delay={0.3} className="mt-6 text-white/80 text-lg leading-relaxed">Tell us what is taking too much time, where sales opportunities are being lost, or what your team wants to achieve.</Reveal>
       </div>
       <div className="grid lg:grid-cols-12 gap-10">
-        <article className="lg:col-span-5 bg-[#163A5C] border border-white/15 border-l-[3px] border-l-[#7FD0DA] p-8 lg:p-10 self-start" data-testid="founder-card">
+        <Reveal as="article" className="lg:col-span-5 bg-[#163A5C] border border-white/15 border-l-[3px] border-l-[#7FD0DA] p-8 lg:p-10 self-start" data-testid="founder-card">
           <div className="h-14 w-14 bg-teal text-white font-display font-bold text-lg flex items-center justify-center" aria-hidden="true">NN</div>
           <h3 className="mt-6 font-display font-extrabold text-white text-2xl">Nikheel Naidu</h3>
           <p className="text-[#7FD0DA] font-semibold text-sm mt-1">Founder & Business Consultant</p>
@@ -140,8 +141,8 @@ export const Contact = () => (
               <dd><a href="#" title="LinkedIn page coming soon" data-placeholder="linkedin-url" data-testid="contact-linkedin-link" className="font-semibold text-white hover:text-[#7FD0DA]">Coming soon</a></dd>
             </div>
           </dl>
-        </article>
-        <div className="lg:col-span-7"><LeadForm /></div>
+        </Reveal>
+        <Reveal delay={0.15} className="lg:col-span-7"><LeadForm /></Reveal>
       </div>
     </div>
   </section>

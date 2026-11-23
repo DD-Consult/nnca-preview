@@ -3,8 +3,25 @@
 @tailwind utilities;
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 80px;
+}
+
+@layer components {
+    .btn-lift {
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-lift:hover { transform: translateY(-2px); }
+    .btn-lift:active { transform: translateY(0) scale(0.99); }
+}
+
+.marquee-track {
+    animation: marquee 60s linear infinite;
+    will-change: transform;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
 }
 
 body {
@@ -34,8 +51,10 @@ h1, h2, h3, h4 {
 .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     .rise { animation: none; }
+    .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+    .marquee-set:not(:first-child) { display: none; }
+    .btn-lift:hover, .btn-lift:active { transform: none; }
 }
 
 code {

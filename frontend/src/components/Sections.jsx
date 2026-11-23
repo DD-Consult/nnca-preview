@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Phone, Mail, Copy, Check, Linkedin, ArrowRight, Menu, Workflow, TrendingUp, Cpu, Megaphone, GraduationCap, TrainFront, Truck, HeartPulse, Briefcase } from "lucide-react";
 
 const SECTOR_ICONS = [GraduationCap, TrainFront, Truck, HeartPulse, Briefcase];
 
 const PILLAR_ICONS = [Workflow, TrendingUp, Cpu, Megaphone];
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
+import { motion, useScroll, useSpring, useTransform, useMotionValue, useReducedMotion } from "framer-motion";
 import { Logo } from "./Logo";
+import { Reveal, Intro, MaskLine, DrawRule } from "./motion";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
 
 export const Eyebrow = ({ children, light = false }) => (
   <p className={`flex items-center gap-3 font-display text-xs sm:text-[13px] font-extrabold tracking-[0.22em] uppercase ${light ? "text-[#7FD0DA]" : "text-teal"}`}>
-    <span className="h-[3px] w-8 bg-current" aria-hidden="true" />{children}
+    <DrawRule className="block h-[3px] w-8 bg-current" />{children}
   </p>
 );
 
@@ -18,9 +20,9 @@ const SectionHead = ({ eyebrow, title, sub, id, light = false }) => (
   <div className="grid lg:grid-cols-12 gap-6 mb-14 lg:mb-20">
     <div className="lg:col-span-7">
       <Eyebrow light={light}>{eyebrow}</Eyebrow>
-      <h2 id={id} className={`mt-4 font-display font-extrabold ${light ? "text-white" : "text-navy"} text-3xl sm:text-4xl lg:text-5xl leading-[1.08]`}>{title}</h2>
+      <h2 id={id} className={`mt-4 font-display font-extrabold ${light ? "text-white" : "text-navy"} text-3xl sm:text-4xl lg:text-5xl leading-[1.08]`}><MaskLine delay={0.1}>{title}</MaskLine></h2>
     </div>
-    {sub && <p className="lg:col-span-5 lg:self-end text-slate-600 text-base lg:text-lg leading-relaxed">{sub}</p>}
+    {sub && <Reveal as="p" delay={0.25} className="lg:col-span-5 lg:self-end text-slate-600 text-base lg:text-lg leading-relaxed">{sub}</Reveal>}
   </div>
 );
 
@@ -30,6 +32,7 @@ const MobileMenu = () => {
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState(null);
   const go = (id) => { setTarget(id); setOpen(false); };
+  useEffect(() => { if (open) window.__lenis?.stop(); else window.__lenis?.start(); return () => window.__lenis?.start(); }, [open]);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -37,7 +40,7 @@ const MobileMenu = () => {
           <Menu size={22} />
         </button>
       </SheetTrigger>
-      <SheetContent side="right" className="bg-white w-[85vw] max-w-sm p-0 border-l border-hair" data-testid="mobile-menu-drawer"
+      <SheetContent side="right" className="bg-white w-[85vw] max-w-sm p-0 border-l border-hair" data-testid="mobile-menu-drawer" data-lenis-prevent
         onCloseAutoFocus={(e) => { if (target) { e.preventDefault(); const id = target; setTarget(null); setTimeout(() => scrollToId(id), 50); } }}>
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
@@ -49,7 +52,7 @@ const MobileMenu = () => {
             </button>
           ))}
           <button onClick={() => go("contact")} data-testid="mobile-nav-cta"
-            className="mt-8 w-full bg-navy hover:bg-teal text-white font-semibold h-14 transition-colors duration-200">
+            className="btn-lift mt-8 w-full bg-navy hover:bg-teal text-white font-semibold h-14">
             Start a Conversation
           </button>
         </nav>
@@ -58,11 +61,15 @@ const MobileMenu = () => {
   );
 };
 
-export const Header = () => (
+export const Header = () => {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
+  return (
   <header className="sticky top-0 z-50 bg-white border-b border-hair" data-testid="site-header">
+    <motion.span className="absolute left-0 bottom-[-1px] h-[3px] w-full bg-teal origin-left z-10" style={{ scaleX: progress }} data-testid="scroll-progress" aria-hidden="true" />
     <Wrap>
       <div className="flex items-center justify-between h-[72px] gap-3">
-        <a href="#top" aria-label="NN Consulting Australia home"><Logo /></a>
+        <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId("top"); }} aria-label="NN Consulting Australia home"><Logo /></a>
         <nav aria-label="Primary" className="hidden md:flex items-center gap-9">
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }}
@@ -72,7 +79,7 @@ export const Header = () => (
         </nav>
         <div className="flex items-center gap-2">
           <button onClick={() => scrollToId("contact")} data-testid="header-cta-button"
-            className="hidden sm:block bg-navy hover:bg-teal text-white text-sm font-semibold px-6 h-11 transition-colors duration-200">
+            className="btn-lift hidden sm:block bg-navy hover:bg-teal text-white text-sm font-semibold px-6 h-11">
             Start a Conversation
           </button>
           <MobileMenu />
@@ -80,29 +87,53 @@ export const Header = () => (
       </div>
     </Wrap>
   </header>
-);
+  );
+};
 
 const NPath = "M0 300V0H34L86 200V0H120V300H86L34 100V300Z";
 
-const HeroGraphic = () => (
-  <div className="hidden lg:block lg:col-span-5 relative h-[540px] rise" style={{ animationDelay: "0.2s" }} data-testid="hero-graphic" aria-hidden="true">
-    <div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" />
-    <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 440 540" preserveAspectRatio="xMinYMin meet" fill="none">
-      <g transform="translate(0.75 50) scale(1.4)">
-        <path d={NPath} stroke="#0F2942" strokeWidth="1.2" opacity="0.4" />
-        <path d={NPath} transform="translate(150 0)" stroke="#1E7E8B" strokeWidth="1.2" opacity="0.85" />
-      </g>
-    </svg>
-    <div className="absolute left-0 top-0 w-[76%] bg-navy text-white p-7 border-t-4 border-teal shadow-sm">
-      <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-[#7FD0DA]">Practical Execution</p>
-      <p className="mt-3 font-display font-bold text-xl leading-snug">From bottleneck to measurable outcome in 4–12 week sprints.</p>
-    </div>
-    <div className="absolute left-[10%] top-[300px] w-[84%] bg-white border border-hair border-l-[3px] border-l-teal p-7 shadow-lg">
-      <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal">One Hands-On Partner</p>
-      <p className="mt-3 font-display font-bold text-xl leading-snug text-navy">Commercial growth, process improvement, and safe, human-led AI.</p>
-    </div>
-  </div>
-);
+const HeroGraphic = () => {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const yNN = useTransform(scrollY, [0, 700], [0, -50]);
+  const yBlock = useTransform(scrollY, [0, 700], [0, 36]);
+  const yTop = useTransform(scrollY, [0, 700], [0, -24]);
+  const yBottom = useTransform(scrollY, [0, 700], [0, -46]);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-4, 4]), { stiffness: 70, damping: 18 });
+  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [3, -3]), { stiffness: 70, damping: 18 });
+  const onMove = (e) => {
+    if (reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => { mx.set(0); my.set(0); };
+  const par = (y) => (reduce ? {} : { y });
+  return (
+    <Intro delay={0.5} y={30} className="hidden lg:block lg:col-span-5 relative h-[540px]" style={{ perspective: 1200 }}
+      data-testid="hero-graphic" aria-hidden="true" onMouseMove={onMove} onMouseLeave={onLeave}>
+      <motion.div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" style={par(yBlock)} />
+      <motion.svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 440 540" preserveAspectRatio="xMinYMin meet" fill="none" style={par(yNN)}>
+        <g transform="translate(0.75 50) scale(1.4)">
+          <path d={NPath} stroke="#0F2942" strokeWidth="1.2" opacity="0.4" />
+          <path d={NPath} transform="translate(150 0)" stroke="#1E7E8B" strokeWidth="1.2" opacity="0.85" />
+        </g>
+      </motion.svg>
+      <motion.div className="absolute inset-0" style={reduce ? {} : { rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}>
+        <motion.div className="absolute left-0 top-0 w-[76%] bg-navy text-white p-7 border-t-4 border-teal shadow-sm" style={par(yTop)}>
+          <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-[#7FD0DA]">Practical Execution</p>
+          <p className="mt-3 font-display font-bold text-xl leading-snug">From bottleneck to measurable outcome in 4–12 week sprints.</p>
+        </motion.div>
+        <motion.div className="absolute left-[10%] top-[300px] w-[84%] bg-white border border-hair border-l-[3px] border-l-teal p-7 shadow-lg" style={par(yBottom)}>
+          <p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-teal">One Hands-On Partner</p>
+          <p className="mt-3 font-display font-bold text-xl leading-snug text-navy">Commercial growth, process improvement, and safe, human-led AI.</p>
+        </motion.div>
+      </motion.div>
+    </Intro>
+  );
+};
 
 export const Hero = () => (
   <section id="top" aria-labelledby="hero-title" className="relative bg-white overflow-hidden">
@@ -119,45 +150,48 @@ export const Hero = () => (
     </div>
     <Wrap>
       <div className="relative grid lg:grid-cols-12 gap-12 pt-16 pb-20 lg:pt-28 lg:pb-28">
-        <div className="lg:col-span-7 rise">
-          <p data-testid="hero-eyebrow" className="inline-block bg-tealsoft text-teal border-l-[3px] border-teal font-display text-xs font-extrabold tracking-[0.18em] px-4 py-2.5">
+        <div className="lg:col-span-7">
+          <Intro as="p" delay={0.1} data-testid="hero-eyebrow" className="inline-block bg-tealsoft text-teal border-l-[3px] border-teal font-display text-xs font-extrabold tracking-[0.18em] px-4 py-2.5">
             SYDNEY, NSW • SERVICING AUSTRALIA-WIDE
-          </p>
+          </Intro>
           <h1 id="hero-title" data-testid="hero-title" className="mt-8 font-display font-extrabold text-navy text-4xl sm:text-5xl lg:text-7xl leading-[1.02]">
-            Grow smarter.<br /><span className="text-teal">Operate better.</span>
+            <MaskLine onLoad delay={0.25}>Grow smarter.{" "}</MaskLine>
+            <MaskLine onLoad delay={0.4}><span className="text-teal">Operate better.</span></MaskLine>
           </h1>
-          <p className="mt-8 text-lg sm:text-xl text-navy font-medium max-w-3xl leading-relaxed">
+          <Intro as="p" delay={0.65} className="mt-8 text-lg sm:text-xl text-navy font-medium max-w-3xl leading-relaxed">
             Flexible business improvement, commercial growth, and practical AI support for ambitious Australian businesses.
-          </p>
-          <p className="mt-5 text-slate-600 max-w-3xl leading-relaxed">
+          </Intro>
+          <Intro as="p" delay={0.78} className="mt-5 text-slate-600 max-w-3xl leading-relaxed">
             We partner with small and medium-sized organisations that need experienced, hands-on support to improve the way they operate, build stronger sales pipelines, and turn priorities into measurable outcomes—with no large transformation program required to get started.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          </Intro>
+          <Intro delay={0.9} className="mt-10 flex flex-wrap gap-4">
             <button onClick={() => scrollToId("contact")} data-testid="hero-primary-cta"
-              className="group inline-flex items-center gap-2 bg-navy hover:bg-teal text-white font-semibold px-7 h-14 transition-colors duration-200">
+              className="btn-lift group inline-flex items-center gap-2 bg-navy hover:bg-teal text-white font-semibold px-7 h-14">
               Start a Conversation <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </button>
             <button onClick={() => scrollToId("capabilities")} data-testid="hero-secondary-cta"
-              className="border border-teal bg-tealsoft text-navy hover:bg-teal hover:text-white font-semibold px-7 h-14 transition-colors duration-200">
+              className="btn-lift border border-teal bg-tealsoft text-navy hover:bg-teal hover:text-white font-semibold px-7 h-14">
               Explore Capabilities
             </button>
-          </div>
+          </Intro>
         </div>
         <HeroGraphic />
       </div>
     </Wrap>
     </div>
-    <div className="relative z-10 w-full bg-navy" data-testid="trust-strip">
-      <Wrap>
-        <ul className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 font-display text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-white">
-          {TRUST.map((t, i) => (
-            <li key={t} className="flex items-center gap-8">
-              <span>{t}</span>
-              {i < TRUST.length - 1 && <span className="hidden sm:inline-block h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />}
-            </li>
-          ))}
-        </ul>
-      </Wrap>
+    <div className="relative z-10 w-full bg-navy overflow-hidden" data-testid="trust-strip">
+      <div className="marquee-track flex w-max items-center py-6 font-display text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-white">
+        {[0, 1, 2, 3, 4, 5].map((c) => (
+          <ul key={c} aria-hidden={c > 0 ? "true" : undefined} className="marquee-set flex shrink-0 items-center">
+            {TRUST.map((t) => (
+              <li key={t} className="flex items-center whitespace-nowrap">
+                <span className="px-8 sm:px-10">{t}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   </section>
 );
@@ -168,12 +202,14 @@ export const Pains = () => (
       <SectionHead id="pains-title" eyebrow="Where we start" title="When businesses call us" sub="Practical support for the everyday bottlenecks that slow down growing SMEs." />
       <div className="grid md:grid-cols-2 gap-6 lg:gap-8" data-testid="pain-grid">
         {PAINS.map((p, i) => (
-          <article key={i} data-testid={`pain-card-${i + 1}`}
-            className="group relative bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
+          <Reveal key={i} delay={(i % 2) * 0.1 + Math.floor(i / 2) * 0.12} className="h-full">
+          <article data-testid={`pain-card-${i + 1}`}
+            className="group relative h-full bg-white border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
             <p className="mb-4 font-display text-xs font-extrabold tracking-[0.18em] uppercase text-teal" data-testid={`pain-tag-${i + 1}`}>{p.tag}</p>
             <h3 className="font-display font-bold text-navy text-xl lg:text-[22px] leading-snug">“{p.q}”</h3>
             <p className="mt-5 text-slate-600 leading-relaxed">{p.a}</p>
           </article>
+          </Reveal>
         ))}
       </div>
     </Wrap>
@@ -188,23 +224,36 @@ export const Capabilities = () => (
         {PILLARS.map((p, idx) => {
           const Icon = PILLAR_ICONS[idx];
           return (
-          <article key={p.n} data-testid={`pillar-${p.n}`} className="group bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
+          <Reveal key={p.n} delay={(idx % 2) * 0.1 + Math.floor(idx / 2) * 0.12} className="h-full">
+          <article data-testid={`pillar-${p.n}`} className="group h-full bg-tint border border-hair border-l-[3px] border-l-teal shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-teal p-8 lg:p-12 transition-[box-shadow,transform,border-color] duration-200 ease-out">
             <div className="flex items-baseline gap-4">
               <span className="font-display font-extrabold text-6xl text-navy tabular-nums leading-none">{p.n}</span>
-              <span className="h-[3px] flex-1 bg-teal" aria-hidden="true" />
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-tealsoft self-center" data-testid={`pillar-icon-${p.n}`} aria-hidden="true">
+              <DrawRule className="block h-[3px] flex-1 bg-teal" delay={0.35 + (idx % 2) * 0.1 + Math.floor(idx / 2) * 0.12} />
+              <Reveal as="span" y={8} delay={1.1 + (idx % 2) * 0.1 + Math.floor(idx / 2) * 0.12} className="flex h-12 w-12 shrink-0 items-center justify-center bg-tealsoft self-center" data-testid={`pillar-icon-${p.n}`} aria-hidden="true">
                 <Icon size={24} strokeWidth={1.75} className="text-teal" />
-              </span>
+              </Reveal>
             </div>
             <h3 className="mt-6 font-display font-bold text-navy text-2xl">{p.t}</h3>
             <p className="mt-4 text-slate-600 leading-relaxed">{p.d}</p>
           </article>
+          </Reveal>
           );
         })}
       </div>
     </Wrap>
   </section>
 );
+
+const StepBadge = ({ children, delay }) => {
+  const reduce = useReducedMotion();
+  const cls = "inline-flex h-11 w-11 items-center justify-center text-white font-display font-extrabold text-sm tracking-wider";
+  if (reduce) return <span className={`${cls} bg-teal`}>{children}</span>;
+  return (
+    <motion.span className={cls} initial={{ backgroundColor: "rgba(255,255,255,0.14)" }}
+      whileInView={{ backgroundColor: "#1E7E8B" }} viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.6, delay }}>{children}</motion.span>
+  );
+};
 
 export const HowWeWork = () => (
   <section id="how-we-work" aria-labelledby="how-title" className="bg-navy py-24 lg:py-32">
@@ -214,10 +263,12 @@ export const HowWeWork = () => (
           {STEPS.map((s, i) => (
             <li key={s.n} data-testid={`step-${s.n}`} className="relative pt-8 pb-10 md:pr-8">
               <span className="absolute top-0 left-0 h-1 w-full bg-white/15" aria-hidden="true" />
-              <span className="absolute top-0 left-0 h-1 bg-teal" style={{ width: `${((i + 1) / 4) * 100}%`, maxWidth: "100%" }} aria-hidden="true" />
-              <span className="inline-flex h-11 w-11 items-center justify-center bg-teal text-white font-display font-extrabold text-sm tracking-wider">{s.n}</span>
-              <h3 className="mt-4 font-display font-extrabold text-white text-xl">{s.t}</h3>
-              <p className="mt-3 text-slate-300 text-sm leading-relaxed">{s.d}</p>
+              <DrawRule className="absolute top-0 left-0 block h-1 w-full bg-teal" delay={0.3 + i * 0.55} />
+              <StepBadge delay={0.3 + i * 0.55}>{s.n}</StepBadge>
+              <Reveal as="div" delay={0.2 + i * 0.55}>
+                <h3 className="mt-4 font-display font-extrabold text-white text-xl">{s.t}</h3>
+                <p className="mt-3 text-slate-300 text-sm leading-relaxed">{s.d}</p>
+              </Reveal>
             </li>
           ))}
       </ol>
@@ -232,21 +283,21 @@ export const Engagement = () => {
     <section id="engagement" aria-label="Engagement models" className="bg-white py-24 lg:py-32">
       <Wrap>
         <div className="grid lg:grid-cols-12 gap-10" data-testid="engagement-selector">
-          <div className="lg:col-span-4">
+          <Reveal className="lg:col-span-4">
             <Eyebrow>Engagement models</Eyebrow>
             <h3 className="mt-4 font-display font-bold text-navy text-2xl">Choose the shape that fits.</h3>
             <div role="tablist" aria-label="Engagement models" className="mt-8 border-t border-hair">
               {MODELS.map((x, i) => (
                 <button key={x.t} role="tab" aria-selected={active === i} id={`tab-${i}`} aria-controls="model-panel"
                   data-testid={`engagement-tab-${i + 1}`} onClick={() => setActive(i)}
-                  className={`w-full flex items-center justify-between text-left px-4 py-4 border-b border-hair font-display font-semibold transition-colors duration-200 border-l-[3px] ${active === i ? "border-l-teal bg-tealsoft text-navy" : "border-l-transparent text-navy/70 hover:bg-tint hover:text-navy"}`}>
+                  className={`w-full flex items-center justify-between text-left px-4 py-4 border-b border-hair font-display font-semibold transition-[padding,background-color,color] duration-200 border-l-[3px] ${active === i ? "border-l-teal bg-tealsoft text-navy" : "border-l-transparent text-navy/70 hover:bg-tint hover:text-navy hover:pl-5"}`}>
                   <span>{x.t}</span>
                   <span className="text-sm text-teal font-extrabold tabular-nums">0{i + 1}</span>
                 </button>
               ))}
             </div>
-          </div>
-          <div id="model-panel" role="tabpanel" aria-labelledby={`tab-${active}`} data-testid="engagement-panel"
+          </Reveal>
+          <Reveal delay={0.15} id="model-panel" role="tabpanel" aria-labelledby={`tab-${active}`} data-testid="engagement-panel"
             className="lg:col-span-8 border border-teal/25 border-t-4 border-t-navy bg-tealsoft p-8 lg:p-14 flex flex-col justify-between min-h-[280px]">
             <div key={active} className="rise">
               <span className="inline-block bg-white border border-teal/30 text-teal text-xs font-display font-extrabold tracking-[0.18em] uppercase px-3 py-1.5">{m.tag}</span>
@@ -261,7 +312,7 @@ export const Engagement = () => {
               className="mt-10 self-start inline-flex items-center gap-2 text-navy font-semibold hover:text-teal transition-colors duration-200 border-b border-navy hover:border-teal pb-1">
               Discuss this option <ArrowRight size={16} />
             </button>
-          </div>
+          </Reveal>
         </div>
       </Wrap>
     </section>
@@ -276,7 +327,7 @@ export const Sectors = () => (
         {SECTORS.map((s, i) => {
           const Icon = SECTOR_ICONS[i];
           return (
-          <li key={s} data-testid={`sector-${i + 1}`} className="bg-white border-l-[3px] border-l-teal p-6 min-h-[190px] flex flex-col gap-8 hover:bg-tealsoft transition-colors duration-200">
+          <Reveal as="li" key={s} delay={i * 0.09} data-testid={`sector-${i + 1}`} className="bg-white border-l-[3px] border-l-teal p-6 min-h-[190px] flex flex-col gap-8 hover:bg-tealsoft transition-colors duration-200">
             <div className="flex items-start justify-between">
               <span className="font-display text-xl font-extrabold text-navy tracking-wider border-b-[3px] border-teal pb-1">0{i + 1}</span>
             </div>
@@ -284,17 +335,17 @@ export const Sectors = () => (
               <Icon size={20} strokeWidth={1.75} className="text-teal mb-3" data-testid={`sector-icon-${i + 1}`} aria-hidden="true" />
               <span className="block font-display font-bold text-navy text-lg leading-snug">{s}</span>
             </div>
-          </li>
+          </Reveal>
           );
         })}
       </ul>
-      <article className="mt-16 grid lg:grid-cols-12 gap-8 bg-navy text-white p-8 lg:p-14" data-testid="differentiator-callout">
+      <Reveal as="article" className="mt-16 grid lg:grid-cols-12 gap-8 bg-navy text-white p-8 lg:p-14" data-testid="differentiator-callout">
         <div className="lg:col-span-3"><p className="font-display text-xs font-extrabold tracking-[0.2em] uppercase text-[#7FD0DA]">What sets us apart</p></div>
         <div className="lg:col-span-9">
           <p className="font-display font-bold text-2xl lg:text-3xl leading-snug">Commercial and operational thinking in one partner.</p>
           <p className="mt-5 text-white/80 text-lg leading-relaxed max-w-3xl">We focus on the practical work between a good idea and a measurable outcome: the calls, follow-ups, systems, documentation, and stakeholder coordination needed to make progress.</p>
         </div>
-      </article>
+      </Reveal>
     </Wrap>
   </section>
 );
