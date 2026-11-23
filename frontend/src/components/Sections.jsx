@@ -5,7 +5,7 @@ const SECTOR_ICONS = [GraduationCap, TrainFront, Truck, HeartPulse, Briefcase];
 
 const PILLAR_ICONS = [Workflow, TrendingUp, Cpu, Megaphone];
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
-import { motion, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Logo } from "./Logo";
 import { Reveal, Intro, MaskLine, DrawRule } from "./motion";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
@@ -62,11 +62,8 @@ const MobileMenu = () => {
 };
 
 export const Header = () => {
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
   return (
   <header className="sticky top-0 z-50 bg-white border-b border-hair" data-testid="site-header">
-    <motion.span className="absolute left-0 bottom-[-1px] h-[3px] w-full bg-teal origin-left z-10" style={{ scaleX: progress }} data-testid="scroll-progress" aria-hidden="true" />
     <Wrap>
       <div className="flex items-center justify-between h-[72px] gap-3">
         <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId("top"); }} aria-label="NN Consulting Australia home"><Logo /></a>
