@@ -2,13 +2,13 @@ export const MARK_W = 535;
 export const MARK_H = 348;
 
 export const MARK_PATHS = {
-  pillarL: "M0 24 L82 136 V348 H0 Z",
-  pillarC: "M222 0 H304 V348 H222 Z",
-  pillarR: "M452 0 H535 V348 H452 Z",
-  ribbonA: "M0 24 V20 Q0 0 22 0 H75 L320 335 Q326 348 308 348 H237 Z",
-  fold: "M232 200 L322 315 L318 336 Q314 348 296 348 H237 Z",
-  ribbonB: "M222 22 Q222 0 244 0 H297 L535 326 V334 Q535 348 521 348 H460 Z",
-  wing: "M222 18 Q222 0 242 0 H275 L240 110 L193 135 Z",
+  pillarL: "M0 0 H82 V348 H0 Z",
+  pillarC: "M226 0 H308 V348 H226 Z",
+  pillarR: "M453 0 H535 V348 H453 Z",
+  ribbonA: "M0 0 H82 L308 348 H226 Z",
+  fold: "M221.5 215 L308 348 H226 Z",
+  ribbonB: "M226 0 H308 L535 348 H453 Z",
+  wing: "M226 0 H272 L290 98 Z",
 };
 
 const PALETTE = {

@@ -132,7 +132,7 @@ export const Hero = () => (
       </svg>
     </div>
     <Wrap>
-      <div className="relative grid lg:grid-cols-12 gap-12 pt-16 pb-20 lg:pt-28 lg:pb-28">
+      <div className="relative grid lg:grid-cols-12 gap-12 pt-8 pb-16 lg:pt-14 lg:pb-24">
         <div className="lg:col-span-7">
           <Intro as="p" delay={0.1} data-testid="hero-eyebrow" className="inline-block bg-tealsoft text-teal border-l-[3px] border-teal font-display text-xs font-extrabold tracking-[0.18em] px-4 py-2.5">
             SYDNEY, NSW • SERVICING AUSTRALIA-WIDE
