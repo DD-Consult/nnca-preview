@@ -1,4 +1,4 @@
-import { LOGO_FULL_URL } from "../data";
+import { LOGO_FULL_URL, MARK_URL } from "../data";
 
 export const MARK_W = 112;
 export const MARK_H = 96;
@@ -72,3 +72,21 @@ export const LogoImage = ({ height = 44, testId }) => {
 export const LogoReversed = ({ height = 48, testId }) => (
   <img src="/assets/logo-reversed.png" alt="NN Consulting Australia" data-testid={testId} className="block w-auto" style={{ height }} />
 );
+
+export const BrandLockup = ({ reversed = false, markHeight = 40, testId }) => {
+  const w = markHeight * (687 / 447);
+  return (
+    <span className="flex items-center gap-3" data-testid={testId} role="img" aria-label="NN Consulting Australia">
+      {reversed ? (
+        <img src="/assets/nn-mark-reversed.png" alt="" style={{ height: markHeight, width: w }} className="block" />
+      ) : (
+        <span className="block bg-no-repeat mix-blend-multiply" aria-hidden="true"
+          style={{ height: markHeight, width: w, backgroundImage: `url("${MARK_URL}")`, backgroundSize: "116.2% auto", backgroundPosition: "27% 52.8%" }} />
+      )}
+      <span className="leading-none">
+        <span className={`block font-display font-extrabold text-[19px] tracking-tight ${reversed ? "text-white" : "text-navy"}`}>NN Consulting</span>
+        <span className={`mt-1.5 block font-display font-bold text-[9.5px] tracking-[0.42em] ${reversed ? "text-[#7FD0DA]" : "text-teal"}`}>AUSTRALIA</span>
+      </span>
+    </span>
+  );
+};
