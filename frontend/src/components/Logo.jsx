@@ -1,3 +1,5 @@
+import { LOGO_FULL_URL } from "../data";
+
 export const MARK_W = 112;
 export const MARK_H = 96;
 
@@ -41,5 +43,20 @@ export const Logo = ({ light = false, height = 36 }) => {
       <text x="138" y="50" fill={c.text} fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="800" fontSize="40" textLength="301" lengthAdjust="spacingAndGlyphs">NN Consulting</text>
       <text x="138" y="77" fill={c.sub} fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="700" fontSize="19" textLength="208" lengthAdjust="spacing">AUSTRALIA</text>
     </svg>
+  );
+};
+
+const CROPS = {
+  full: { ratio: 1622 / 367, size: "123.3% auto", pos: "50% 50%" },
+  icon: { ratio: 556 / 367, size: "359.7% auto", pos: "13.1% 50%" },
+};
+
+export const LogoBadge = ({ variant = "full", height = 44, testId }) => {
+  const c = CROPS[variant];
+  return (
+    <span className="inline-block bg-white rounded-md px-3 py-2 shadow-sm" data-testid={testId}>
+      <span role="img" aria-label="NN Consulting Australia" className="block bg-no-repeat"
+        style={{ height, width: height * c.ratio, backgroundImage: `url("${LOGO_FULL_URL}")`, backgroundSize: c.size, backgroundPosition: c.pos }} />
+    </span>
   );
 };

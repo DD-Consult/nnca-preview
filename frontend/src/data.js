@@ -1,3 +1,4 @@
+export const LOGO_FULL_URL = "https://customer-assets-39nsmqrw.emergentagent.net/job_nnca-preview--74bvz02f/artifacts/1b5b3d7428918000_NN%20Consulting%20Logo%202.webp";
 export const LOGO_URL = "https://customer-assets-39nsmqrw.emergentagent.net/job_nnca-preview--74bvz02f/artifacts/13cd68de7d0f0dc5_NN%20Consulting%20Logo%202.png";
 export const PHONE_DISPLAY = "0452 543 330";
 export const PHONE_TEL = "0452543330";
