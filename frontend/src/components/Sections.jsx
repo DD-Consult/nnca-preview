@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from 
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Logo, MarkShapes, MARK_PATHS } from "./Logo";
 import { Reveal, Intro, MaskLine, DrawRule } from "./motion";
-import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
+import { LOGO_URL, NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
 
 export const Eyebrow = ({ children, light = false }) => (
   <p className={`flex items-center gap-3 font-display text-xs sm:text-[13px] font-extrabold tracking-[0.22em] uppercase ${light ? "text-[#7FD0DA]" : "text-teal"}`}>
@@ -66,7 +66,7 @@ export const Header = () => {
   <header className="sticky top-0 z-50 bg-white border-b border-hair" data-testid="site-header">
     <Wrap>
       <div className="flex items-center justify-between h-[72px] gap-3">
-        <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId("top"); }} aria-label="NN Consulting Australia home"><Logo /></a>
+        <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId("top"); }} aria-label="NN Consulting Australia home"><img src={LOGO_URL} alt="NN Consulting Australia" data-testid="brand-logo" className="h-11 w-auto object-contain mix-blend-multiply block" /></a>
         <nav aria-label="Primary" className="hidden md:flex flex-1 items-center justify-center gap-8 lg:gap-12">
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }}
