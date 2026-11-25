@@ -3,6 +3,7 @@ export const MARK_H = 348;
 
 export const MARK_PATHS = {
   pillarL: "M0 24 L82 136 V348 H0 Z",
+  pillarC: "M222 0 H304 V348 H222 Z",
   pillarR: "M452 0 H535 V348 H452 Z",
   ribbonA: "M0 24 V20 Q0 0 22 0 H75 L320 335 Q326 348 308 348 H237 Z",
   fold: "M232 200 L322 315 L318 336 Q314 348 296 348 H237 Z",
@@ -20,6 +21,7 @@ export const MarkShapes = ({ reversed = false }) => {
   return (
     <>
       <path d={MARK_PATHS.pillarL} fill={c.pillar} />
+      <path d={MARK_PATHS.pillarC} fill={c.pillar} />
       <path d={MARK_PATHS.pillarR} fill={c.pillar} />
       <path d={MARK_PATHS.ribbonA} fill={c.ribbon} />
       <path d={MARK_PATHS.fold} fill={c.fold} />

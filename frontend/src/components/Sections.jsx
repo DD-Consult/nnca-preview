@@ -67,11 +67,11 @@ export const Header = () => {
     <Wrap>
       <div className="flex items-center justify-between h-[72px] gap-3">
         <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId("top"); }} aria-label="NN Consulting Australia home"><Logo /></a>
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-9">
+        <nav aria-label="Primary" className="hidden md:flex flex-1 items-center justify-center gap-8 lg:gap-12">
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }}
               data-testid={`nav-link-${n.id}`}
-              className="text-sm font-medium text-navy/80 hover:text-teal focus:outline-none focus-visible:text-teal transition-colors duration-200">{n.label}</a>
+              className="text-[15px] font-medium text-navy/80 hover:text-teal focus:outline-none focus-visible:text-teal transition-colors duration-200">{n.label}</a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -100,7 +100,7 @@ const HeroGraphic = () => {
       <motion.div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" style={par(yBlock)} />
       <motion.svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 440 540" preserveAspectRatio="xMinYMin meet" fill="none" style={par(yNN)}>
         <g transform="translate(1 110) scale(0.8)" fill="none" strokeWidth="1.6" strokeLinejoin="round">
-          {["pillarL", "ribbonA", "fold"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#0F2942" opacity="0.4" />)}
+          {["pillarL", "pillarC", "ribbonA", "fold"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#0F2942" opacity="0.4" />)}
           {["pillarR", "ribbonB", "wing"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#1E7E8B" opacity="0.85" />)}
         </g>
       </motion.svg>
