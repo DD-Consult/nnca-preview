@@ -68,3 +68,7 @@ export const LogoImage = ({ height = 44, testId }) => {
       style={{ height, width: height * c.ratio, backgroundImage: `url("${LOGO_FULL_URL}")`, backgroundSize: c.size, backgroundPosition: c.pos }} />
   );
 };
+
+export const LogoReversed = ({ height = 48, testId }) => (
+  <img src="/assets/logo-reversed.png" alt="NN Consulting Australia" data-testid={testId} className="block w-auto" style={{ height }} />
+);
