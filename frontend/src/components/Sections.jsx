@@ -6,7 +6,7 @@ const SECTOR_ICONS = [GraduationCap, TrainFront, Truck, HeartPulse, Briefcase];
 const PILLAR_ICONS = [Workflow, TrendingUp, Cpu, Megaphone];
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { Logo } from "./Logo";
+import { Logo, MarkShapes, MARK_PATHS } from "./Logo";
 import { Reveal, Intro, MaskLine, DrawRule } from "./motion";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
 
@@ -87,8 +87,6 @@ export const Header = () => {
   );
 };
 
-const NPath = "M0 300V0H34L86 200V0H120V300H86L34 100V300Z";
-
 const HeroGraphic = () => {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
@@ -101,9 +99,9 @@ const HeroGraphic = () => {
     <Intro delay={0.5} y={30} className="hidden lg:block lg:col-span-5 relative h-[540px]" data-testid="hero-graphic" aria-hidden="true">
       <motion.div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" style={par(yBlock)} />
       <motion.svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 440 540" preserveAspectRatio="xMinYMin meet" fill="none" style={par(yNN)}>
-        <g transform="translate(0.75 50) scale(1.4)">
-          <path d={NPath} stroke="#0F2942" strokeWidth="1.2" opacity="0.4" />
-          <path d={NPath} transform="translate(150 0)" stroke="#1E7E8B" strokeWidth="1.2" opacity="0.85" />
+        <g transform="translate(1 110) scale(0.8)" fill="none" strokeWidth="1.6" strokeLinejoin="round">
+          {["pillarL", "ribbonA", "fold"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#0F2942" opacity="0.4" />)}
+          {["pillarR", "ribbonB", "wing"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#1E7E8B" opacity="0.85" />)}
         </g>
       </motion.svg>
       <div className="absolute inset-0">

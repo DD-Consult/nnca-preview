@@ -4,6 +4,7 @@ import { Phone, Mail, Linkedin, MapPin, CheckCircle2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Eyebrow, CopyEmail } from "./Sections";
 import { Reveal, MaskLine } from "./motion";
+import { LogoMark } from "./Logo";
 import { FAQS, PRIORITIES, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -123,7 +124,7 @@ export const Contact = () => (
       </div>
       <div className="grid lg:grid-cols-12 gap-10">
         <Reveal as="article" className="lg:col-span-5 bg-[#163A5C] border border-white/15 border-l-[3px] border-l-[#7FD0DA] p-8 lg:p-10 self-start" data-testid="founder-card">
-          <div className="h-14 w-14 bg-teal text-white font-display font-bold text-lg flex items-center justify-center" aria-hidden="true">NN</div>
+          <LogoMark reversed height={44} />
           <h3 className="mt-6 font-display font-extrabold text-white text-2xl">Nikheel Naidu</h3>
           <p className="text-[#7FD0DA] font-semibold text-sm mt-1">Founder & Business Consultant</p>
           <p className="mt-5 text-white/80 text-sm flex gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-[#7FD0DA]" /><span>NN Consulting Australia | Sydney, NSW | Servicing Australia-Wide</span></p>
