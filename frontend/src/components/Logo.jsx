@@ -60,3 +60,11 @@ export const LogoBadge = ({ variant = "full", height = 44, testId }) => {
     </span>
   );
 };
+
+export const LogoImage = ({ height = 44, testId }) => {
+  const c = CROPS.full;
+  return (
+    <span role="img" aria-label="NN Consulting Australia" data-testid={testId} className="block bg-no-repeat mix-blend-multiply"
+      style={{ height, width: height * c.ratio, backgroundImage: `url("${LOGO_FULL_URL}")`, backgroundSize: c.size, backgroundPosition: c.pos }} />
+  );
+};
