@@ -99,9 +99,9 @@ const HeroGraphic = () => {
     <Intro delay={0.5} y={30} className="hidden lg:block lg:col-span-5 relative h-[540px]" data-testid="hero-graphic" aria-hidden="true">
       <motion.div className="absolute right-[-48px] bottom-0 top-[250px] w-[72%] bg-navy" style={par(yBlock)} />
       <motion.svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 440 540" preserveAspectRatio="xMinYMin meet" fill="none" style={par(yNN)}>
-        <g transform="translate(1 110) scale(0.8)" fill="none" strokeWidth="1.6" strokeLinejoin="round">
-          {["pillarL", "pillarC", "ribbonA", "fold"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#0F2942" opacity="0.4" />)}
-          {["pillarR", "ribbonB", "wing"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#1E7E8B" opacity="0.85" />)}
+        <g transform="translate(1 100) scale(3.8)" fill="none" strokeWidth="0.45" strokeLinejoin="miter">
+          {["pillarL", "pillarC", "ribbonA"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#0F2942" opacity="0.4" />)}
+          {["pillarR", "ribbonB"].map((k) => <path key={k} d={MARK_PATHS[k]} stroke="#1E7E8B" opacity="0.85" />)}
         </g>
       </motion.svg>
       <div className="absolute inset-0">

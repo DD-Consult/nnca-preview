@@ -1,49 +1,45 @@
-export const MARK_W = 535;
-export const MARK_H = 348;
+export const MARK_W = 112;
+export const MARK_H = 96;
 
 export const MARK_PATHS = {
-  pillarL: "M0 0 H82 V348 H0 Z",
-  pillarC: "M226 0 H308 V348 H226 Z",
-  pillarR: "M453 0 H535 V348 H453 Z",
-  ribbonA: "M0 0 H82 L308 348 H226 Z",
-  fold: "M221.5 215 L308 348 H226 Z",
-  ribbonB: "M226 0 H308 L535 348 H453 Z",
-  wing: "M226 0 H272 L290 98 Z",
+  pillarL: "M0 0H16V96H0Z",
+  pillarC: "M48 0H64V96H48Z",
+  pillarR: "M96 0H112V96H96Z",
+  ribbonA: "M0 0L18 0L64 96L46 96Z",
+  ribbonB: "M48 0L66 0L112 96L94 96Z",
 };
 
 const PALETTE = {
-  normal: { pillar: "#0F2942", ribbon: "#6FA6A6", fold: "#51898B", sky: "#9CC3E0", shade: "#84B0CE", text: "#0F2942", sub: "#1E7E8B" },
-  reversed: { pillar: "#FFFFFF", ribbon: "#7FB8BC", fold: "#5E9DA2", sky: "#A9CCE4", shade: "#8FB9D6", text: "#FFFFFF", sub: "#7FD0DA" },
+  normal: { pillar: "#0F2942", ribbon: "#5D9499", sky: "#92BBD9", text: "#0F2942", sub: "#1E7E8B" },
+  reversed: { pillar: "#FFFFFF", ribbon: "#7FB8BC", sky: "#A9CCE4", text: "#FFFFFF", sub: "#7FD0DA" },
 };
 
 export const MarkShapes = ({ reversed = false }) => {
   const c = reversed ? PALETTE.reversed : PALETTE.normal;
   return (
     <>
-      <path d={MARK_PATHS.pillarL} fill={c.pillar} />
-      <path d={MARK_PATHS.pillarC} fill={c.pillar} />
-      <path d={MARK_PATHS.pillarR} fill={c.pillar} />
-      <path d={MARK_PATHS.ribbonA} fill={c.ribbon} />
-      <path d={MARK_PATHS.fold} fill={c.fold} />
-      <path d={MARK_PATHS.ribbonB} fill={c.sky} />
-      <path d={MARK_PATHS.wing} fill={c.shade} />
+      <rect x="0" y="0" width="16" height="96" fill={c.pillar} />
+      <rect x="48" y="0" width="16" height="96" fill={c.pillar} />
+      <rect x="96" y="0" width="16" height="96" fill={c.pillar} />
+      <polygon points="0,0 18,0 64,96 46,96" fill={c.ribbon} />
+      <polygon points="48,0 66,0 112,96 94,96" fill={c.sky} />
     </>
   );
 };
 
 export const LogoMark = ({ reversed = false, height = 40, className = "" }) => (
-  <svg height={height} width={(height * MARK_W) / MARK_H} viewBox={`0 0 ${MARK_W} ${MARK_H}`} className={className} role="img" aria-label="NN Consulting Australia mark" data-testid="brand-mark">
+  <svg height={height} width={(height * MARK_W) / MARK_H} viewBox={`0 0 ${MARK_W} ${MARK_H}`} fill="none" className={className} role="img" aria-label="NN Consulting Australia mark" data-testid="brand-mark">
     <MarkShapes reversed={reversed} />
   </svg>
 );
 
-export const Logo = ({ light = false, height = 40 }) => {
+export const Logo = ({ light = false, height = 36 }) => {
   const c = light ? PALETTE.reversed : PALETTE.normal;
   return (
-    <svg height={height} width={(height * 1602) / MARK_H} viewBox="0 0 1602 348" role="img" aria-label="NN Consulting Australia" data-testid="brand-logo" className="block">
+    <svg height={height} width={(height * 439) / 96} viewBox="0 0 439 96" fill="none" role="img" aria-label="NN Consulting Australia" data-testid="brand-logo" className="block">
       <MarkShapes reversed={light} />
-      <text x="620" y="193" fill={c.text} fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="800" fontSize="136" textLength="982" lengthAdjust="spacingAndGlyphs">NN Consulting</text>
-      <text x="620" y="278" fill={c.sub} fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="700" fontSize="62" textLength="677" lengthAdjust="spacing">AUSTRALIA</text>
+      <text x="138" y="50" fill={c.text} fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="800" fontSize="40" textLength="301" lengthAdjust="spacingAndGlyphs">NN Consulting</text>
+      <text x="138" y="77" fill={c.sub} fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="700" fontSize="19" textLength="208" lengthAdjust="spacing">AUSTRALIA</text>
     </svg>
   );
 };
