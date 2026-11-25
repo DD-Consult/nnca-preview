@@ -6,7 +6,7 @@ const SECTOR_ICONS = [GraduationCap, TrainFront, Truck, HeartPulse, Briefcase];
 const PILLAR_ICONS = [Workflow, TrendingUp, Cpu, Megaphone];
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "./ui/sheet";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { LogoReversed, LogoImage } from "./Logo";
+import { LogoBadge, LogoImage } from "./Logo";
 import { MARK_PATHS } from "./Logo";
 import { Reveal, Intro, MaskLine, DrawRule } from "./motion";
 import { NAV, TRUST, PAINS, PILLARS, STEPS, MODELS, SECTORS, scrollToId, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
@@ -345,7 +345,7 @@ export const Footer = () => (
   <footer className="bg-navy text-white border-t border-white/15" data-testid="site-footer">
     <Wrap>
       <div className="py-14 grid md:grid-cols-12 gap-10">
-        <div className="md:col-span-5"><LogoReversed height={52} testId="footer-logo" /><p className="mt-5 text-white/70 text-sm max-w-sm">Flexible business improvement, commercial growth, and practical AI support for ambitious Australian businesses.</p></div>
+        <div className="md:col-span-5"><LogoBadge variant="full" height={44} testId="footer-logo" /><p className="mt-5 text-white/70 text-sm max-w-sm">Flexible business improvement, commercial growth, and practical AI support for ambitious Australian businesses.</p></div>
         <nav aria-label="Footer" className="md:col-span-4 flex flex-col gap-3 text-sm">
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToId(n.id); }} data-testid={`footer-link-${n.id}`} className="text-white/80 hover:text-[#7FD0DA] transition-colors w-fit">{n.label}</a>

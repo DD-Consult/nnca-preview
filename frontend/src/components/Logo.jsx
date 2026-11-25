@@ -54,7 +54,7 @@ const CROPS = {
 export const LogoBadge = ({ variant = "full", height = 44, testId }) => {
   const c = CROPS[variant];
   return (
-    <span className="inline-block bg-white rounded-md px-3 py-2 shadow-sm" data-testid={testId}>
+    <span className="inline-block bg-white rounded-md px-3.5 py-2 shadow-sm" data-testid={testId}>
       <span role="img" aria-label="NN Consulting Australia" className="block bg-no-repeat"
         style={{ height, width: height * c.ratio, backgroundImage: `url("${LOGO_FULL_URL}")`, backgroundSize: c.size, backgroundPosition: c.pos }} />
     </span>
