@@ -72,5 +72,12 @@
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
+        <script src="https://widget.askdd.net/widget.js"></script>
+        <script>
+          DDChatbotWidget.init({
+            apiKey: '%REACT_APP_DD_CHATBOT_API_KEY%',
+            tenantId: 'emergentagent-com-64aab0'
+          });
+        </script>
     </body>
 </html>
