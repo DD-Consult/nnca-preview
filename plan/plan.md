@@ -1,44 +1,40 @@
-# NNCA Landing Page — Scroll Motion Layer
+# NNCA Landing Page — Netlify Readiness
 
-A motion pass over the existing NN Consulting Australia landing page: smooth momentum scrolling, a scroll-progress bar, a signature hero entrance, parallax on the hero graphic, and choreographed reveals on every section. Copy, colours, layout and SEO/AEO/GEO data stay exactly as approved. Preview only, not published.
+The approved NN Consulting Australia landing page, prepared to run as a static site on Netlify. The visual design, copy, logos, motion and chatbot stay exactly as approved; only what stops it working on a static host changes.
 
 ## Who it's for
-- Australian SME owners and decision-makers evaluating the consultancy; the motion should read as calm, executive and precise.
-- Nik (founder), who wants the page to feel premium without losing speed or clarity.
+- Nik (founder), who will publish the site on Netlify and needs enquiries to reach him without running a server.
+- Australian SME decision-makers who visit the site and submit the enquiry form.
+
+## Findings from the current build (answers to the three questions)
+1. **Backend dependencies:** the backend has only two routes: a health message and one enquiry-saving route that writes to the database. There are no tracking, analytics or other third-party integrations in it. The only thing the front end depends on is the enquiry route.
+2. **Contact form:** it is not front-end only. It sends each submission to the backend enquiry route, so on a static Netlify site it would fail without a replacement.
+3. **Build variables:** two matter. The backend address is needed only for the form and goes away once the form no longer uses the backend. The chatbot key must be present when Netlify builds the site, because it is written into the page at build time. The remaining variables are for the preview environment only.
+- Also found: the header logo and the logo crop used in other places load from hosted upload links rather than from the site's own files, which is fragile for a live site.
 
 ## Core features and experience
-1. **Smooth momentum scrolling** across the whole page, with anchor links (nav, CTAs, mobile menu) gliding to their sections.
-2. **Scroll progress bar**: 3px Muted Teal line pinned to the bottom edge of the sticky header, filling left to right as the page is read.
-3. **Hero signature moment on load**: the headline "Grow smarter. Operate better." reveals line by line from behind a clean mask; eyebrow, subheadline, supporting copy and buttons follow in staggered order.
-4. **Hero parallax (subtle)**: the "NN" wireframe, the Deep Navy block and the two editorial cards drift a few dozen pixels at different speeds as the page scrolls. A very light pointer-driven tilt on the card stack is the single 3D touch on desktop.
-5. **Capabilities (01–04)**: cards enter in a stagger; the horizontal teal rule on each card draws left to right as it enters view, then the icon badge settles in.
-6. **How We Work (navy)**: the progress line fills across steps 01 → 04 as the section scrolls in, with each step badge lighting up in sequence.
-7. **Section choreography**: eyebrow rule draws, heading lines rise from a mask, then pain-point cards, sector columns 01–05, FAQ rows, and the Contact card and form reveal with clean staggered timing.
-8. **Slow editorial marquee**: the navy trust strip (Commercial Growth • Business Improvement • Workforce Development • Practical AI) becomes a slow, continuous full-width marquee that pauses on hover.
-9. **Micro-interactions**: refined hover/press states on buttons, cards, tabs and form fields (small lifts, line draws, colour shifts only).
+1. **Enquiry form on Netlify's built-in form inbox:** same six fields, same validation, same confirmation message. Submissions appear in the Netlify dashboard, with an email notification to Nik available there.
+2. **Basic spam protection:** a hidden honeypot field on the form.
+3. **Self-contained logo files:** every logo and favicon file ships inside the site itself, so nothing depends on temporary upload links.
+4. **Static-host settings:** page routing, caching and the build instructions needed so the site loads correctly from Netlify.
+5. **Chatbot unchanged:** the widget keeps working; its key is supplied to Netlify as a build setting.
+6. **Everything else unchanged:** copy, colours, logos, scroll motion, SEO and structured data, FAQ schema, robots, sitemap and the llms.txt file.
 
 ## User flow
-Land on page → hero reveals line by line → scroll: progress bar fills, hero graphic drifts, each section's eyebrow, heading and content reveal in turn → navy process line fills → engagement tabs, FAQ and form behave as before → anchor clicks glide to the target → enquiry form submits as before.
+Visitor lands on the page, reads, and submits the enquiry form → sees the same confirmation → the enquiry appears in Nik's Netlify form inbox (and by email if he switches on the notification) → Nik replies by phone or email.
 
 ## UI/UX feel
-- Executive and restrained: long, smooth cubic-bezier ease-out curves; no bounce, elastic, overshoot, glow or neon.
-- Movement is short (roughly 16–40px) and fades are soft; stagger gaps are small and consistent.
-- Palette unchanged: Deep Navy, Muted Teal, Soft Teal, Slate, white.
-- Reduced-motion users get no smooth-scroll, no parallax, no marquee movement and no reveal travel; content simply appears.
-- Mobile: lighter effects (no tilt, reduced parallax), no horizontal overflow, touch scrolling stays native-feeling.
+No visual change. The page keeps the approved editorial navy, teal and slate look, slow marquee, smooth scrolling and gentle reveal motion.
 
 ## Implementation phases
-1. **Phase 1 (MVP, built now):** smooth scrolling, progress bar, hero line-by-line entrance, hero parallax and tilt, capabilities rule-draw, navy process-line fill, reveals across all sections, slow marquee, micro-interactions, reduced-motion and mobile safeguards.
-2. **Phase 2 (later):** sticky-section storytelling (e.g. pinned process steps), animated number/index counters, page-load transition.
-3. **Phase 3 (later):** secondary pages (service, sector, case study) reusing the same motion system.
+1. **Phase 1 (MVP, built now):** form switched to Netlify's inbox with honeypot; logo and favicon files bundled into the site; Netlify configuration added; the unused backend left in the project but no longer needed for the live site. The site is not published; the preview stays as it is.
+2. **Phase 2 (later):** swap the placeholder domain in the canonical link, sitemap and robots file for the real address; set the email notification and any form-spam tightening in Netlify.
+3. **Phase 3 (later):** secondary pages (services, sectors, case studies) and an optional enquiry archive if a database is wanted again.
 
 ## Assumptions
-- Reveals **play once** and stay in place when scrolling back up.
-- Hero parallax is **subtle** (small drift), per the answers given.
-- Using the standard animation and smooth-scroll libraries for the motion work.
-- Existing brand identity is kept: name "NN Consulting Australia / NNCA", the current monogram logo and favicon, all approved copy, colours and structured data. No rename, no new logo.
-- No photography is added; the page stays typographic and geometric, as the original brief prohibits stock photos.
-- The trust strip turns into a marquee, which the earlier "slow marquee" wording implied; its content and colours are unchanged.
-- Pointer-driven 3D tilt applies on desktop only and is disabled on touch devices and for reduced-motion.
-- The enquiry form, validation, saving, FAQ, engagement tabs and mobile menu keep their current behaviour.
-- Nothing is deployed or published.
+- Netlify's built-in form inbox is the destination for enquiries (chosen by the user); the existing database copy is dropped for the live site.
+- Past database enquiries are not migrated (the preview database is empty).
+- The chatbot key is a public browser-side key already restricted to any origin, so providing it as a Netlify build setting is acceptable.
+- The domain is not yet known, so the canonical, sitemap and robots addresses stay as placeholders until Phase 2.
+- Nothing is deployed or published as part of this work; Nik publishes it himself.
+- No design, copy or animation changes are made.
