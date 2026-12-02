@@ -18,3 +18,9 @@ Clean, editorial-style, single-page B2B consulting landing page for NN Consultin
 ## Update — Scroll motion layer (2026-07)
 - Added Lenis smooth scrolling, teal scroll-progress bar, hero line-by-line entrance + parallax/tilt, reveals on all sections, capabilities rule-draw, navy process fill, trust-strip marquee, micro-interactions; reduced-motion safe. Tested (iteration_2): all pass.
 - Hero redesigned with brand graphic; navy How We Work band; Engagement split into own section; contact + footer navy.
+
+## Update — Netlify readiness (frontend-only)
+- Backend folder removed; enquiry form posts to Netlify Forms (form name "enquiry", honeypot "bot-field", hidden static form in public/index.html). In preview (dev mode) the form shows confirmation without storing.
+- Logos/favicons bundled in /public (assets/nn-mark.png, nn-mark-reversed.png, favicon files). netlify.toml added (yarn build, publish build, SPA redirect, cache headers).
+- Netlify build env needed: REACT_APP_DD_CHATBOT_API_KEY.
+- Phase 2: replace placeholder domain (canonical, sitemap, robots); enable Netlify form email notification.

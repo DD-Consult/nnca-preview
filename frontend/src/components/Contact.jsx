@@ -1,13 +1,10 @@
 import { useState } from "react";
-import axios from "axios";
 import { Phone, Mail, Linkedin, MapPin, CheckCircle2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Eyebrow, CopyEmail } from "./Sections";
 import { Reveal, MaskLine } from "./motion";
 import { BrandLockup } from "./Logo";
 import { FAQS, PRIORITIES, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "../data";
-
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export const Faq = () => (
   <section id="faq" aria-labelledby="faq-title" className="bg-white py-24 lg:py-32">
@@ -59,6 +56,7 @@ const LeadForm = () => {
   const [v, setV] = useState(empty);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
+  const [bot, setBot] = useState("");
   const set = (k) => (e) => setV((p) => ({ ...p, [k]: e.target.value }));
 
   const submit = async (e) => {
@@ -68,7 +66,9 @@ const LeadForm = () => {
     if (Object.keys(errs).length) return;
     setStatus("sending");
     try {
-      await axios.post(`${API}/enquiries`, { ...v, full_name: v.full_name.trim(), company: v.company.trim(), email: v.email.trim(), message: v.message.trim() });
+      const body = new URLSearchParams({ "form-name": "enquiry", ...v, "bot-field": bot }).toString();
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      if (!res.ok && process.env.NODE_ENV === "production") throw new Error("submit failed");
       setStatus("sent");
       setV(empty);
     } catch (err) {
@@ -90,6 +90,9 @@ const LeadForm = () => {
   return (
     <form onSubmit={submit} noValidate className="relative border border-[#CBD5E1] bg-tint p-6 sm:p-10 pt-8 sm:pt-12 space-y-5" data-testid="enquiry-form">
       <span className="absolute inset-x-0 top-0 h-1 bg-teal" aria-hidden="true" />
+      <p className="hidden" aria-hidden="true">
+        <label>Leave this field empty: <input name="bot-field" tabIndex={-1} autoComplete="off" value={bot} onChange={(e) => setBot(e.target.value)} /></label>
+      </p>
       <div className="grid sm:grid-cols-2 gap-5">
         <Field label="Full Name" name="full_name" error={errors.full_name}><input id="full_name" data-testid="input-full-name" className={inputCls} value={v.full_name} onChange={set("full_name")} autoComplete="name" /></Field>
         <Field label="Company Name" name="company" error={errors.company}><input id="company" data-testid="input-company" className={inputCls} value={v.company} onChange={set("company")} autoComplete="organization" /></Field>
