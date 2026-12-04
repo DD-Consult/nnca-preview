@@ -83,8 +83,10 @@
         <div id="root"></div>
         <script src="https://widget.askdd.net/widget.js"></script>
         <script>
+          var ddKey = '%REACT_APP_DD_CHATBOT_API_KEY%';
+          if (ddKey.charAt(0) === '%') { ddKey = 'dd_emergent_SEzOUuxr8MyXI7gXydy1-1qCT2tkd9c43RZpbWeYnAw'; }
           DDChatbotWidget.init({
-            apiKey: '%REACT_APP_DD_CHATBOT_API_KEY%',
+            apiKey: ddKey,
             tenantId: 'emergentagent-com-64aab0'
           });
         </script>

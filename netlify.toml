@@ -6,6 +6,7 @@
 [build.environment]
   NODE_VERSION = "20"
   CI = "false"
+  SECRETS_SCAN_OMIT_KEYS = "REACT_APP_DD_CHATBOT_API_KEY"
 
 [[redirects]]
   from = "/*"
