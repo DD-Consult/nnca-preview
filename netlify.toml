@@ -8,11 +8,6 @@
   CI = "false"
   SECRETS_SCAN_OMIT_KEYS = "REACT_APP_DD_CHATBOT_API_KEY"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
 [[headers]]
   for = "/assets/*"
   [headers.values]

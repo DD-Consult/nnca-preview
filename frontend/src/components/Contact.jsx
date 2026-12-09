@@ -67,7 +67,7 @@ const LeadForm = () => {
     setStatus("sending");
     try {
       const body = new URLSearchParams({ "form-name": "enquiry", ...v, "bot-field": bot }).toString();
-      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      const res = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
       if (!res.ok && process.env.NODE_ENV === "production") throw new Error("submit failed");
       setStatus("sent");
       setV(empty);
